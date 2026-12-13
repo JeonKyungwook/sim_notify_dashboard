@@ -109,8 +109,8 @@
   function triage(text, res, name, first, ctx, mask) {
     const lines = splitLines(text);
     const hits = res.matched.slice(0, first);
-    const out = ["# triage excerpt: " + name + " profile=" + res.profile + " error_lines=" + res.matched.length +
-                 " (showing first " + hits.length + ", context +/-" + ctx + ")"];
+    const out = ["# triage excerpt: " + name + " profile=" + res.profile + " errors=" + res.matched.length +   // same header as CLI v3.1
+                 ", showing first " + hits.length + " (context +/-" + ctx + ")"];
     hits.forEach(function (m) {
       out.push("--- error at line " + m.i + " ---");
       for (let i = Math.max(0, m.i - 1 - ctx); i < Math.min(lines.length, m.i + ctx); i++) {

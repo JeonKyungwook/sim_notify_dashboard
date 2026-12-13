@@ -46,7 +46,7 @@
       "profile": "auto",
       "tag": "UVM 에러",
       "title": "VCS 시뮬 실패 (UVM_ERROR)",
-      "desc": "완료 마커는 있지만 UVM_ERROR 와 Error-[TB] 두 줄이 있어 FAIL 입니다. 처음 써 보는 분께 권하는 예시입니다.",
+      "desc": "완료 마커는 있지만 UVM_ERROR 와 Error-[TB] 두 줄이 있어 FAIL 입니다. 가장 짧은 실패 예시입니다.",
       "expect": {
         "profile": "vcs",
         "done": true,
@@ -122,7 +122,7 @@
       "profile": "auto",
       "tag": "다른 시뮬레이터",
       "title": "Xcelium 시뮬 실패",
-      "desc": "xmsim *E 에러 2줄, Simulation FAILED, $finish(1). 프로파일이 xcelium 으로 자동 감지됩니다. *W,RNQUIE(정상 완료 안내)는 경고가 아닙니다.",
+      "desc": "에러로 세는 줄 5개 = xmsim *E 2줄 + Simulation FAILED 1줄 + $finish(1) 2줄('Simulation complete via $finish(1)' 와 소스 줄 '$finish(1);' — 종료 코드 1로 끝났다는 뜻이라 에러로 셉니다). 첫 화면 [예시로 바로 써보기]가 여는 로그입니다. 프로파일이 xcelium 으로 자동 감지됩니다. *W,RNQUIE(정상 완료 안내)는 경고가 아닙니다.",
       "expect": {
         "profile": "xcelium",
         "done": true,

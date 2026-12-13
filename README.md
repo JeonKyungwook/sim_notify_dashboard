@@ -38,4 +38,9 @@ Windows 콘솔 인코딩 문제는 parity.js 가 `PYTHONIOENCODING=utf-8` 로 CL
 ## 배포
 
 Vercel: 기존 프로젝트 설정 그대로(Framework "Other", 빌드 명령 없음, 이 폴더가 사이트 루트). GitHub 에 push 하면 자동 재배포. `judge.js` 와 `samples/` 가 `index.html` 옆에 같이 올라가야 한다.
-남은 자리표시자: `index.html` 의 `RELEASE_ZIP_URL`(GitHub Release ZIP), `FEEDBACK_FORM_URL`(외부 설문) — 비어 있으면 "준비 중"으로 표시된다.
+`index.html` 의 `RELEASE_ZIP_URL` 은 v3.0 ZIP(GitHub Release, 2026-12-13)로 설정됨. 남은 자리표시자: `FEEDBACK_FORM_URL`(외부 설문) — 비어 있으면 "준비 중"으로 표시된다.
+
+## 가상 시연 반영 (2026-12-13)
+
+V02 ZIP "준비 중" → v3.0 (2026-12-13) 표시 · V04 known 목록 [파일에서 불러오기(.txt)] · V05 에러 줄 NEW만/KNOWN만/전체 필터 + 코드별 개수 · V06 390px 탭 줄바꿈·에러 줄 줄바꿈 · V07 첫 화면 버튼 → xcelium_fail.log (과제 T2와 같게) · V08 xcelium 예시 설명에 에러 5줄 내역 · V11 내 파일이면 "예시 로그 내려받기" 숨김 · V12 다운로드 3단계에 "Windows PC면 python, 서버는 python3". 판정 코드(judge.js)는 바꾸지 않았다.
+
