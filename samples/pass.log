@@ -1,0 +1,6 @@
+Chronologic VCS simulator (dummy)
+Loading npu_top_tb ...
+[cycle 1000] running ... 
+Warning: (dummy) uninitialized reg in mac_array
+UVM_REPORT: 0 errors
+$finish at 1000

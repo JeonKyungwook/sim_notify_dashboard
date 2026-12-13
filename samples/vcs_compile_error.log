@@ -1,0 +1,19 @@
+Chronologic VCS (TM)
+Version V-2023.12-SP1 -- Sep 29 14:58 2026
+Copyright (c) 1991 - 2023 Synopsys, Inc.
+Parsing design file 'tb/npu_top_tb.sv'
+Parsing design file 'rtl/npu_mac_array.sv'
+
+Error-[SE] Syntax error
+  Following verilog source has syntax error :
+  "rtl/npu_mac_array.sv", 142: token is ';'
+      assign acc_next = acc + prod_s ;;
+                                     ^
+
+Error-[IND] Identifier not declared
+  rtl/npu_mac_array.sv, 151
+  Identifier 'sparsity_en' has not been declared yet. If this error is not
+  expected, please check if you have set `default_nettype to none.
+
+2 errors
+CPU time: .311 seconds to compile

@@ -1,0 +1,6 @@
+# known_errors.txt - human-approved list (one regex per line, case-insensitive)
+PWR-201            # SAIF file not found -> no SAIF generated in this flow yet
+UIT-453            # Design has no test model -> DFT not used
+dft_signal_defs.*CMD-015   # dft_signal_defs.tcl not present -> DFT not used
+CTL model attached
+No model found on design

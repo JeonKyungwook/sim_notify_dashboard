@@ -1,0 +1,30 @@
+Chronologic VCS simulator copyright 1991-2024
+Contains Synopsys proprietary information.
+Compiler version V-2023.12-SP1; Runtime version V-2023.12-SP1;  Sep 29 14:50 2026
+UVM_INFO @ 0: reporter [RNTST] Running test npu_mac_smoke_test...
+UVM_INFO tb/env/npu_env.sv(41) @ 0: uvm_test_top.env [CFG] mac_array=16x16 int8, sparsity_bypass=1
+UVM_INFO tb/env/npu_scb.sv(88) @ 120400: uvm_test_top.env.scb [SCB] 128 transactions compared, 0 mismatches
+UVM_WARNING tb/agents/axi_mon.sv(77) @ 240800: uvm_test_top.env.axi_mon [AXIMON] idle cycles > 1000, check backpressure
+UVM_INFO tb/env/npu_scb.sv(88) @ 512000: uvm_test_top.env.scb [SCB] 512 transactions compared, 0 mismatches
+UVM_INFO tb/env/npu_scb.sv(102) @ 512000: uvm_test_top.env.scb [SCB] no error detected in phase run
+UVM_INFO tb/test/npu_base_test.sv(61) @ 512000: uvm_test_top [TEST_DONE] 'run' phase is ready to proceed to the 'extract' phase
+
+--- UVM Report Summary ---
+
+** Report counts by severity
+UVM_INFO :  214
+UVM_WARNING :    1
+UVM_ERROR :    0
+UVM_FATAL :    0
+** Report counts by id
+[AXIMON]     1
+[CFG]     1
+[RNTST]     1
+[SCB]   210
+[TEST_DONE]     1
+$finish called from file "tb/test/npu_base_test.sv", line 88.
+$finish at simulation time             512000 ns
+           V C S   S i m u l a t i o n   R e p o r t
+Time: 512000 ns
+CPU Time:      6.120 seconds;       Data structure size:   3.1Mb
+Tue Sep 29 14:50:41 2026

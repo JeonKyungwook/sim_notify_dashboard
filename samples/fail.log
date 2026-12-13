@@ -1,0 +1,7 @@
+Chronologic VCS simulator (dummy)
+Loading npu_top_tb ...
+[cycle 1000] running ... 
+Warning: (dummy) uninitialized reg in mac_array
+UVM_ERROR @ 3000: scoreboard mismatch exp=0x1a got=0x1b
+Error-[TB] result compare failed
+$finish at 3000

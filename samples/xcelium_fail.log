@@ -1,0 +1,17 @@
+xrun(64): 23.09-s001: (c) Copyright 1995-2023 Cadence Design Systems, Inc.
+TOOL:	xrun	23.09-s001: Started on Sep 29, 2026 at 14:55:03 KST
+Loading snapshot worklib.npu_top_tb:sv .................... Done
+xcelium> source /tools/cadence/xcelium/files/xmsimrc
+xcelium> run
+UVM_INFO @ 0: reporter [RNTST] Running test npu_sparse_conv_test...
+UVM_INFO tb/env/npu_env.sv(41) @ 0: uvm_test_top.env [CFG] mac_array=16x16 int8, sparsity_bypass=0
+xmsim: *W,RNQUIE: Simulation is complete.
+UVM_INFO tb/env/npu_scb.sv(88) @ 120400: uvm_test_top.env.scb [SCB] 128 transactions compared, 2 mismatches
+xmsim: *E,ASRTST (./tb/npu_top_tb.sv,212): (time 4520 NS) Assertion tb.a_ready_valid has failed
+xmsim: *E,TRNULLID (./tb/env/npu_scb.sv,140): NULL pointer dereference.
+UVM_INFO tb/env/npu_scb.sv(88) @ 512000: uvm_test_top.env.scb [SCB] 512 transactions compared, 3 mismatches
+*** Simulation FAILED: scoreboard mismatch count=3 ***
+Simulation complete via $finish(1) at time 512000 NS + 0
+./tb/test/npu_base_test.sv:88     $finish(1);
+xcelium> exit
+TOOL:	xrun	23.09-s001: Exiting on Sep 29, 2026 at 14:55:15 KST  (total: 00:00:12)

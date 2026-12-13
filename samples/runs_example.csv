@@ -1,0 +1,9 @@
+timestamp,name,profile,status,exit_code,elapsed,errors,new_errors,known_errors,warnings,log,sent
+2026-11-02 09:14:10,npu_mac_smoke,vcs,SUCCESS,0,00:12:31,0,0,0,1,logs/npu_mac_smoke.log,yes
+2026-11-02 11:40:02,npu_sparse_conv,xcelium,FAIL,1,00:08:12,5,5,0,0,logs/npu_sparse_conv.log,yes
+2026-11-03 01:05:44,syn_top,dc,SUCCESS,0,00:18:20,4,0,4,3,logs/syn_top.log,yes
+2026-11-03 14:22:09,syn_top,dc,FAIL,0,00:17:58,6,2,4,3,logs/syn_top.log,yes
+2026-11-04 10:01:30,npu_dma_stress,vcs,FAIL,124,24:00:00,0,0,0,0,logs/npu_dma_stress.log,yes
+2026-11-04 16:47:12,npu_mac_smoke,-,INTERRUPTED,130,00:03:10,0,0,0,0,logs/npu_mac_smoke.log,no
+2026-11-05 09:30:55,syn_top,dc,SUCCESS,0,00:18:05,4,0,4,3,logs/syn_top.log,failed
+2026-11-05 13:12:40,npu_compile,vcs,FAIL,1,00:00:02,2,2,0,0,logs/npu_compile.log,print

@@ -1,0 +1,35 @@
+
+                           Design Compiler Graphical
+                                 DC Ultra (TM)
+
+              Version X-2025.06 for linux64 (synthetic sample for sim_notify web)
+          This file is a hand-written synthetic log. It is not a real tool output.
+
+Initializing...
+dc_shell> source scripts/syn_top.tcl
+Information: Reading library 'std_cells_typ.db'. (LBDB-1)
+Information: Reading verilog file 'rtl/npu_top.v'. (VER-...)
+Information: Reading verilog file 'rtl/npu_mac_array.v'. (VER-...)
+Warning: rtl/npu_mac_array.v:88: Netlist for always block is a latch. (ELAB-395)
+Warning: Design 'npu_top' has '3' unresolved references. (LINK-5)
+Error: could not open script file "scripts/dft_signal_defs.tcl" (CMD-015)
+Error: Design 'npu_top' has no test model. (UIT-453)
+Information: Checking design consistency... (LINT-...)
+Warning: In design 'npu_mac_array', cell 'U12' does not drive any nets. (LINT-1)
+Beginning Mapping Optimizations  (Ultra High effort)
+  Mapping Optimization (Phase 1)
+  Mapping Optimization (Phase 2)
+Error: No model found on design 'npu_top'. (TEST-...)
+Information: Updating design information... (UID-85)
+Error: Cannot find the SAIF annotation file for 'npu_top'. (PWR-201)
+Information: report_power uses default toggle rate 0.1.
+report_timing -max_paths 1
+  slack (MET)                                    0.12
+report_area
+Total cell area:                 184213.55
+Information: There are 4 error messages and 3 warning messages. (summary echo, not an error)
+dc_shell> exit
+Memory usage for this session 812 Mbytes.
+CPU usage for this session 1084 seconds ( 0.30 hours ).
+
+Thank you...

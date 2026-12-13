@@ -1,0 +1,218 @@
+{
+  "_note": "Synthetic sample set for the web page. 'expect' = output of `python sim_notify.py check --log <file> --known samples/known_errors.txt [--new-only] [--profile ...]`, written by `node web/tests/parity.js --write-expect`. Do not edit 'expect' by hand.",
+  "known": "known_errors.txt",
+  "logs": [
+    {
+      "id": "pass",
+      "file": "pass.log",
+      "profile": "auto",
+      "tag": "정상 종료",
+      "title": "VCS 정상 종료 (dummy)",
+      "desc": "$finish 완료 마커가 있고 에러 줄이 없습니다. 'UVM_REPORT: 0 errors' 같은 요약줄은 에러로 세지 않습니다.",
+      "expect": {
+        "profile": "vcs",
+        "done": true,
+        "errors": 0,
+        "new": 0,
+        "known": 0,
+        "warnings": 1,
+        "verdict_new_only": "SUCCESS",
+        "verdict_all": "SUCCESS",
+        "first_error_line": null
+      }
+    },
+    {
+      "id": "vcs_uvm_pass",
+      "file": "vcs_uvm_pass.log",
+      "profile": "auto",
+      "tag": "정상 종료",
+      "title": "VCS + UVM 정상 종료",
+      "desc": "UVM 요약 'UVM_ERROR :    0' 과 'no error detected' 문장은 에러가 아닙니다. UVM_WARNING 1건은 경고로만 셉니다.",
+      "expect": {
+        "profile": "vcs",
+        "done": true,
+        "errors": 0,
+        "new": 0,
+        "known": 0,
+        "warnings": 1,
+        "verdict_new_only": "SUCCESS",
+        "verdict_all": "SUCCESS",
+        "first_error_line": null
+      }
+    },
+    {
+      "id": "fail",
+      "file": "fail.log",
+      "profile": "auto",
+      "tag": "UVM 에러",
+      "title": "VCS 시뮬 실패 (UVM_ERROR)",
+      "desc": "완료 마커는 있지만 UVM_ERROR 와 Error-[TB] 두 줄이 있어 FAIL 입니다. 처음 써 보는 분께 권하는 예시입니다.",
+      "expect": {
+        "profile": "vcs",
+        "done": true,
+        "errors": 2,
+        "new": 2,
+        "known": 0,
+        "warnings": 1,
+        "verdict_new_only": "FAIL",
+        "verdict_all": "FAIL",
+        "first_error_line": 5
+      }
+    },
+    {
+      "id": "tricky",
+      "file": "tricky.log",
+      "profile": "auto",
+      "tag": "함정 문장",
+      "title": "헷갈리는 문장이 섞인 로그",
+      "desc": "'error_inject=0', 'no error in this phase', 'Errors: 3 (summary line)' 같은 문장은 에러가 아니고, 진짜 에러 6줄만 셉니다.",
+      "expect": {
+        "profile": "vcs",
+        "done": true,
+        "errors": 6,
+        "new": 6,
+        "known": 0,
+        "warnings": 2,
+        "verdict_new_only": "FAIL",
+        "verdict_all": "FAIL",
+        "first_error_line": 15
+      }
+    },
+    {
+      "id": "vcs_compile_error",
+      "file": "vcs_compile_error.log",
+      "profile": "auto",
+      "tag": "컴파일 에러",
+      "title": "VCS 컴파일 에러",
+      "desc": "Error-[SE] 문법 에러와 Error-[IND] 선언 누락. 시뮬이 시작되지 않아 완료 마커도 없습니다.",
+      "expect": {
+        "profile": "vcs",
+        "done": false,
+        "errors": 2,
+        "new": 2,
+        "known": 0,
+        "warnings": 0,
+        "verdict_new_only": "FAIL",
+        "verdict_all": "FAIL",
+        "first_error_line": 7
+      }
+    },
+    {
+      "id": "vcs_hang",
+      "file": "vcs_hang.log",
+      "profile": "auto",
+      "tag": "멈춤(hang)",
+      "title": "VCS 출력이 멈춘 로그",
+      "desc": "에러는 0줄이지만 완료 마커가 없어 FAIL 입니다. 서버에서는 watch --timeout 이 지나면 exit=124 로 알립니다.",
+      "expect": {
+        "profile": "vcs",
+        "done": false,
+        "errors": 0,
+        "new": 0,
+        "known": 0,
+        "warnings": 0,
+        "verdict_new_only": "FAIL",
+        "verdict_all": "FAIL",
+        "first_error_line": null
+      }
+    },
+    {
+      "id": "xcelium_fail",
+      "file": "xcelium_fail.log",
+      "profile": "auto",
+      "tag": "다른 시뮬레이터",
+      "title": "Xcelium 시뮬 실패",
+      "desc": "xmsim *E 에러 2줄, Simulation FAILED, $finish(1). 프로파일이 xcelium 으로 자동 감지됩니다. *W,RNQUIE(정상 완료 안내)는 경고가 아닙니다.",
+      "expect": {
+        "profile": "xcelium",
+        "done": true,
+        "errors": 5,
+        "new": 5,
+        "known": 0,
+        "warnings": 0,
+        "verdict_new_only": "FAIL",
+        "verdict_all": "FAIL",
+        "first_error_line": 10
+      }
+    },
+    {
+      "id": "dc_synth_known_only",
+      "file": "dc_synth_known_only.log",
+      "profile": "auto",
+      "tag": "known 만",
+      "title": "DC 합성: 승인된(known) 에러만 있음",
+      "desc": "Error: 4줄이 모두 known_errors.txt 에 있는 무해 에러(SAIF 없음, DFT 미사용)입니다. --new-only 를 켜면 SUCCESS, 끄면 FAIL.",
+      "expect": {
+        "profile": "dc",
+        "done": true,
+        "errors": 4,
+        "new": 0,
+        "known": 4,
+        "warnings": 3,
+        "verdict_new_only": "SUCCESS",
+        "verdict_all": "FAIL",
+        "first_error_line": 15
+      }
+    },
+    {
+      "id": "dc_synth_new_error",
+      "file": "dc_synth_new_error.log",
+      "profile": "auto",
+      "tag": "NEW 에러",
+      "title": "DC 합성: 새(NEW) 에러 2개",
+      "desc": "RTL 파일 이름 오타(VER-41)와 dft_signal_defs 가 아닌 스크립트의 CMD-015 는 목록에 없어 NEW 입니다(메시지 단위 승인, 결정 D8).",
+      "expect": {
+        "profile": "dc",
+        "done": true,
+        "errors": 6,
+        "new": 2,
+        "known": 4,
+        "warnings": 3,
+        "verdict_new_only": "FAIL",
+        "verdict_all": "FAIL",
+        "first_error_line": 15
+      }
+    },
+    {
+      "id": "dc_interrupted_early",
+      "file": "dc_interrupted_early.log",
+      "profile": "dc",
+      "tag": "초반 중단",
+      "title": "DC 합성이 초반에 중단됨",
+      "desc": "툴 배너가 찍히기 전에 끊긴 로그라 자동 감지가 vcs 로 갑니다. 프로파일을 dc 로 지정해야 하는 예시입니다(이 예시는 dc 로 고정).",
+      "expect": {
+        "profile": "dc",
+        "done": false,
+        "errors": 0,
+        "new": 0,
+        "known": 0,
+        "warnings": 0,
+        "verdict_new_only": "FAIL",
+        "verdict_all": "FAIL",
+        "first_error_line": null
+      }
+    }
+  ],
+  "runs": [
+    {
+      "id": "runs",
+      "file": "runs_example.csv",
+      "title": "실행 기록 예시 (8건)",
+      "desc": "SUCCESS/FAIL/INTERRUPTED 와 전송 결과(yes/failed/print)가 섞인 정상 이력입니다.",
+      "expect": {
+        "rows": 8,
+        "problems": 0
+      }
+    },
+    {
+      "id": "runs_with_problems",
+      "file": "runs_with_problems.csv",
+      "title": "문제가 숨은 실행 기록 (4건)",
+      "desc": "NEW+known 합이 errors 와 다른 행, exit=1 인데 SUCCESS 인 행, Ctrl+C 중단인데 sent=yes 인 행이 섞여 있습니다.",
+      "expect": {
+        "rows": 4,
+        "problems": 3
+      }
+    }
+  ]
+}
