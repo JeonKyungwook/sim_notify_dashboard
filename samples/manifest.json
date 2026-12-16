@@ -207,11 +207,11 @@
     {
       "id": "runs_with_problems",
       "file": "runs_with_problems.csv",
-      "title": "문제가 숨은 실행 기록 (4건)",
-      "desc": "NEW+known 합이 errors 와 다른 행, exit=1 인데 SUCCESS 인 행, Ctrl+C 중단인데 sent=yes 인 행이 섞여 있습니다.",
+      "title": "문제가 숨은 실행 기록 (5건)",
+      "desc": "NEW+known 합이 errors 와 다른 행, exit=1 인데 SUCCESS 인 행, Ctrl+C 중단인데 sent=yes 인 행, 판정 종류(PASS)·시간 형식·음수 개수가 잘못된 행이 섞여 있습니다.",
       "expect": {
-        "rows": 4,
-        "problems": 3
+        "rows": 5,
+        "problems": 7
       }
     }
   ]

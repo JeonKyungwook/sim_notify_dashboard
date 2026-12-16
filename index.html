@@ -147,7 +147,7 @@
 </head>
 <body>
 <header class="top">
-  <div class="brand"><b>sim_notify</b><span class="ver">v3.4</span><span class="priv">● 로그는 이 브라우저 밖으로 나가지 않습니다</span></div>
+  <div class="brand"><b>sim_notify</b><span class="ver">v3.5</span><span class="priv">● 로그는 이 브라우저 밖으로 나가지 않습니다</span></div>
   <nav class="tabs" id="tabs" aria-label="섹션">
     <a href="#start" data-tab="start">시작하기</a>
     <a href="#try" data-tab="try">로그 판정 체험</a>
@@ -172,7 +172,7 @@
       <li><span class="n">2</span><div><b>내 로그 올려 보기</b><span class="muted">.log / .txt 끌어다 놓기 · 브라우저 밖으로 안 나감</span></div><a class="btn ghost" href="#try">로그 올리러 가기 →</a></li>
       <li><span class="n">3</span><div><b>서버에서 자동 알림 받기</b><span class="muted">서버 쓰는 사람만 · 선택</span></div><a class="btn quiet" href="#download">설치 방법 보기</a></li>
     </ol>
-    <p class="muted">판정 규칙은 서버용 CLI(<code>sim_notify.py</code> v3.4)와 같고, 같은지 자동 검사로 확인했습니다(<a href="#caution">주의사항·한계</a>).</p>
+    <p class="muted">판정 규칙은 서버용 CLI(<code>sim_notify.py</code> v3.5)와 같고, 같은지 자동 검사로 확인했습니다(<a href="#caution">주의사항·한계</a>).</p>
   </div>
 
   <details class="card more">
@@ -327,15 +327,16 @@ export SIM_NOTIFY_WEBHOOK=https://ntfy.sh/&lt;토픽&gt;
 $env:SIM_NOTIFY_WEBHOOK="https://ntfy.sh/&lt;토픽&gt;"
 # 그다음 (화면에 'not set' 이 안 나오고 'sent via ntfy (HTTP 200)' 이 나오면 성공)
 python3 sim_notify.py test</pre><button class="quiet" data-copy="c6">복사</button></div></div>
-    <p class="muted">서버는 ntfy 토픽으로 알림을 보내고, 이 페이지가 그 토픽을 구독합니다. 토픽 이름은 비밀번호처럼 다루세요: 페이지 코드에 없고 입력한 브라우저(localStorage)에만 저장됩니다. 이 탭에서만 ntfy 서버에 접속합니다.</p>
+    <p class="muted">서버는 ntfy 토픽으로 알림을 보내고, 이 페이지가 그 토픽을 구독합니다. 토픽 이름은 비밀번호처럼 다루세요: 페이지 코드에 없고 입력한 브라우저(localStorage)에만 저장됩니다. 이 탭에서만 ntfy 서버에 접속합니다. 알림 본문의 <code>/home/&lt;계정&gt;</code>·<code>/opt</code>·<code>/tools</code> 경로는 v3.5 부터 <b>서버에서 보내기 전에</b> 가려집니다.</p>
     <div class="row">
       <input type="text" id="ntfyServer" value="https://ntfy.sh" style="width:180px" aria-label="ntfy 서버 주소">
       <input type="text" id="ntfyTopic" placeholder="토픽 이름 (SIM_NOTIFY_WEBHOOK 의 끝부분)" style="width:280px" aria-label="ntfy 토픽 이름" autocomplete="off">
       <button id="subBtn">구독</button><button class="ghost" id="unsubBtn">끊기</button>
       <button class="quiet" id="notifPerm">브라우저 알림 허용</button>
-      <label class="muted"><input type="checkbox" id="feedMask" checked> 경로 마스킹</label>
+      <label class="muted" title="보내는 쪽 sim_notify.py v3.5 부터는 전송 전에 이미 가려서 보냅니다(--no-mask 로 끌 수 있음). 이 칸은 그 이전 판이 보낸 알림을 화면에서 한 번 더 가립니다."><input type="checkbox" id="feedMask" checked> 경로 마스킹 (화면)</label>
     </div>
-    <div class="muted"><span class="dot" id="dot"></span><span id="subState">연결 안 됨</span></div>
+    <div class="note" id="closedNote"><b>이 페이지는 열려 있는 동안에만 알림을 받습니다.</b> 탭을 닫거나 PC가 잠들면 브라우저 알림이 오지 않습니다. 자리를 비울 때는 휴대폰 <b>ntfy 앱</b>에서 같은 토픽을 구독해 두세요(앱은 페이지와 상관없이 받습니다). 페이지를 다시 열면 최근 48시간 알림을, 연결이 끊겼다가 다시 붙거나 잠들었던 탭으로 돌아오면 <b>그동안 온 알림을 자동으로 다시 불러옵니다</b>.</div>
+    <div class="muted"><span class="dot" id="dot"></span><span id="subState">연결 안 됨</span> <span id="catchState"></span></div>
     <div class="kpis" id="feedKpis" style="display:none"></div>
     <p class="muted" id="feedNote">여기 뜬 알림은 모두 <b>전송에 성공한</b> 알림입니다. 카드의 SUCCESS / FAIL 은 <b>로그 판정 결과</b>입니다 (예: 예시 로그 02_sim_fail 은 일부러 FAIL). 전송이 실패하면 알림이 오지 않고, 보낸 터미널에 <code>send failed … (3/3)</code> 가 찍힙니다.</p>
     <div class="feed" id="feed"><div class="muted">토픽을 입력하고 [구독]을 누르면 최근 48시간 알림을 불러오고, 새 알림은 실시간으로 여기에 뜹니다. 서버에서 <code>python3 sim_notify.py test</code> 로 바로 시험할 수 있습니다.</div></div>
@@ -364,9 +365,9 @@ python3 sim_notify.py test</pre><button class="quiet" data-copy="c6">복사</but
     <h2>다운로드</h2>
     <div class="grid3">
       <div>
-        <h3>패키지 ZIP <span class="badge b-ok" id="zipBadge">v3.4 (2026-12-16)</span></h3>
-        <p class="muted">sim_notify.py, known_errors.txt 예시, 스킬(SKILL.md), 시험 로그 묶음. GitHub Release v3.4 로 공개되었습니다 (2026-12-16).</p>
-        <p class="warn">압축을 풀면 <code>sim_notify_v3.4</code> 폴더 <b>안에</b> <code>sim_notify_v3.4</code> 폴더가 한 번 더 생길 수 있습니다(Windows "압축 풀기"). 명령은 <code>sim_notify.py</code> 가 보이는 안쪽 폴더에서 실행하세요 — <code>dir</code>(Windows) / <code>ls</code> 로 확인.</p>
+        <h3>패키지 ZIP <span class="badge b-ok" id="zipBadge">v3.5 (2026-12-16)</span></h3>
+        <p class="muted">sim_notify.py, known_errors.txt 예시, 스킬(SKILL.md), 시험 로그 묶음. GitHub Release v3.5 로 공개되었습니다 (2026-12-16).</p>
+        <p class="warn">압축을 풀면 <code>sim_notify_v3.5</code> 폴더 <b>안에</b> <code>sim_notify_v3.5</code> 폴더가 한 번 더 생길 수 있습니다(Windows "압축 풀기"). 명령은 <code>sim_notify.py</code> 가 보이는 안쪽 폴더에서 실행하세요 — <code>dir</code>(Windows) / <code>ls</code> 로 확인.</p>
         <a class="btn" id="zipLink" href="https://github.com/JeonKyungwook/sim_notify/releases" target="_blank" rel="noopener">Release 페이지 열기</a>
       </div>
       <div>
@@ -467,7 +468,7 @@ python3 sim_notify.py verify --runs runs.csv</pre><button class="quiet" data-cop
   </div>
 </section>
 </main>
-<footer>sim_notify — 연세대 AI+X 기말 프로젝트 · 판정 규칙: sim_notify.py v3.4 PROFILES · 이 페이지는 정적 파일만으로 동작합니다 (서버·DB 없음)</footer>
+<footer>sim_notify — 연세대 AI+X 기말 프로젝트 · 판정 규칙: sim_notify.py v3.5 PROFILES · 이 페이지는 정적 파일만으로 동작합니다 (서버·DB 없음)</footer>
 
 <script src="judge.js"></script>
 <script>
@@ -476,7 +477,7 @@ const J = window.SimJudge;
 const $ = id => document.getElementById(id);
 function esc(t){ return String(t).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c])); }
 // TODO(user): set these when the GitHub Release ZIP and the survey form exist
-const RELEASE_ZIP_URL = "https://github.com/JeonKyungwook/sim_notify/releases/download/v3.4/sim_notify_v3.4.zip";   // e.g. https://github.com/JeonKyungwook/sim_notify/releases/download/v3.0/sim_notify.zip
+const RELEASE_ZIP_URL = "https://github.com/JeonKyungwook/sim_notify/releases/download/v3.5/sim_notify_v3.5.zip";   // e.g. https://github.com/JeonKyungwook/sim_notify/releases/download/v3.0/sim_notify.zip
 const FEEDBACK_FORM_URL = ""; // e.g. a Google Form link
 
 // ---------- tabs (hash routing: #tab or #tab/arg) ----------
@@ -538,13 +539,13 @@ function judge(){
   $("judge").innerHTML=`
     <div class="row" style="gap:14px"><span class="verdict-big ${vcls}">${res.verdict}</span>
       <span class="muted">${res.verdict==="SUCCESS" ? "완료 마커가 있고 "+(newOnly?"NEW 에러가 없습니다.":"에러 줄이 없습니다.") :
-        (!res.done ? "완료 마커가 로그 끝 20줄 안에 없습니다 (중단·멈춤·컴파일 실패)." : (newOnly ? "목록에 없는 NEW 에러가 있습니다." : "에러 줄이 있습니다."))}</span></div>
+        (!res.done ? "완료 마커가 로그 어디에도 없습니다 (중단·멈춤·컴파일 실패)." : res.mismatch ? "로그 요약의 에러 수와 실제 에러 줄 수가 다릅니다." : (newOnly ? "목록에 없는 NEW 에러가 있습니다." : "에러 줄이 있습니다."))}</span></div>
     ${whyLine(res, newOnly)}
     <div class="kpis">
       <div class="kpi"><div class="v">${res.profile}</div><div class="l">프로파일 ${$("profile").value==="auto"?"(자동 감지)":"(지정)"}</div></div>
       <div class="kpi"><div class="v">${res.done?"있음":"없음"}</div><div class="l">완료 마커</div></div>
       <div class="kpi"><div class="v">${res.errors}</div><div class="l">errors</div></div>
-      <div class="kpi"><div class="v"><span class="t-new">${res.newLines.length}</span> / <span class="t-known">${res.knownLines.length}</span></div><div class="l">NEW / known</div></div>
+      <div class="kpi"><div class="v"><span class="t-new">${res.newCount}</span> / <span class="t-known">${res.knownLines.length}</span></div><div class="l">NEW / known</div></div>
       <div class="kpi"><div class="v">${res.warnings}</div><div class="l">warnings · ${res.lineCount}줄</div></div>
     </div>`;
   renderKnownInfo();
@@ -558,7 +559,10 @@ function judge(){
 function whyLine(res, newOnly){
   const n=res.newLines.length, k=res.knownLines.length;
   if(!res.done) return `<div class="why">완료 마커가 없어서 FAIL 입니다 (에러 수와 상관없음). 로그가 끝까지 쓰였는지 확인하세요.</div>`;
-  if(res.verdict==="SUCCESS") return k ? `<div class="why ok">에러 ${res.errors}줄이 있지만 <b>모두 known</b>(사람이 승인한 무해 에러)이라 판정에서 빠졌습니다 → SUCCESS.</div>` : "";
+  // v3.5 (midterm feedback 1): summary count and matched lines disagree -> unclassified errors, SUCCESS blocked
+  if(res.mismatch) return `<div class="why">로그 요약은 에러 <b>${res.summary}</b>개(UVM_ERROR+UVM_FATAL)인데 찾은 UVM 에러 줄은 <b>${res.uvmLines}</b>줄입니다 → <b class="t-new">미분류 ${res.unclassified}개</b>를 NEW 로 세고, 수가 맞지 않으므로 known 목록과 상관없이 FAIL 입니다. 에러가 다른 파일로 빠졌거나 로그가 잘렸는지 확인하세요.</div>`;
+  const after=res.done&&res.lineCount-res.doneLine>=J.TAIL_N?` 완료 마커는 L${res.doneLine}에 있고 그 뒤에 ${res.lineCount-res.doneLine}줄이 더 붙어 있습니다(후처리 출력).`:"";
+  if(res.verdict==="SUCCESS") return k ? `<div class="why ok">에러 ${res.errors}줄이 있지만 <b>모두 known</b>(사람이 승인한 무해 에러)이라 판정에서 빠졌습니다 → SUCCESS.${after}</div>` : (after?`<div class="why ok">${after.trim()}</div>`:"");
   if(newOnly) return `<div class="why"><b class="t-new">NEW ${n}줄</b> 때문에 FAIL 입니다.${k?` <b class="t-known">known ${k}줄</b>은 무해로 승인돼 판정에서 빠졌습니다.`:""} 첫 NEW 줄: <b>L${n?res.newLines[0].i:"-"}</b> <button class="quiet" id="showNew">NEW 줄만 보기</button></div>`;
   return `<div class="why">에러 ${res.errors}줄 때문에 FAIL 입니다 (--new-only 를 껐으므로 known 도 FAIL 로 셉니다).</div>`;
 }
@@ -679,7 +683,7 @@ function renderCompare(res, newOnly){
   if(!current||!current.expect){ $("compare").innerHTML = `<p class="muted">내 파일은 기대 결과가 없습니다. 서버에서 <code>python3 sim_notify.py check --log ${esc(logName)} --known known_errors.txt${newOnly?" --new-only":""}</code> 결과와 비교해 보세요.</p>`; return; }
   const e=current.expect, ev=newOnly?e.verdict_new_only:e.verdict_all;
   const rows=[["판정 ("+(newOnly?"--new-only":"전체 에러 기준")+")",ev,res.verdict],["프로파일",e.profile,res.profile],["완료 마커",e.done?"있음":"없음",res.done?"있음":"없음"],
-    ["errors",e.errors,res.errors],["NEW",e.new,res.newLines.length],["known",e.known,res.knownLines.length],["warnings",e.warnings,res.warnings],["첫 에러 줄",e.first_error_line??"-",res.firstErrorLine??"-"]];
+    ["errors",e.errors,res.errors],["NEW",e.new,res.newCount],["known",e.known,res.knownLines.length],["warnings",e.warnings,res.warnings],["첫 에러 줄",e.first_error_line??"-",res.firstErrorLine??"-"]];
   const allOk=rows.every(r=>String(r[1])===String(r[2]));
   const changed=[]; if(J.parseKnown($("known").value).pats.map(p=>p.src).join("\n")!==J.parseKnown(J.DEFAULT_KNOWN).pats.map(p=>p.src).join("\n")) changed.push("known_errors 목록");
   if($("profile").value!==(current.profile||"auto")) changed.push("프로파일");
@@ -730,7 +734,7 @@ function renderRuns(rows){
   $("verifyOut").innerHTML = p.length? `<div class="note warnbox"><b>verify: ${p.length} problem(s)</b> (line = CSV 줄 번호, 머리줄이 1)<br>${p.map(esc).join("<br>")}</div>` : `<div class="note okbox">verify: ${rows.length} rows, 0 problem(s)</div>`;
   const W=320,H=160,pad=24,n=rows.length,bw=Math.max(6,(W-pad*2)/Math.max(n,1)-6),mx=Math.max(1,...rows.map(r=>+r.errors||0));
   let svg=`<line x1="${pad}" y1="${H-pad}" x2="${W-4}" y2="${H-pad}" stroke="#263241"/>`;
-  rows.forEach((r,i)=>{ const x=pad+i*((W-pad*2)/Math.max(n,1)); const kh=(+r.known_errors||0)/mx*(H-pad*2), nh=(+r.new_errors||0)/mx*(H-pad*2); svg+=`<rect x="${x}" y="${H-pad-kh}" width="${bw}" height="${kh}" fill="#79c0ff"/><rect x="${x}" y="${H-pad-kh-nh}" width="${bw}" height="${nh}" fill="#ffa657"/><text x="${x+bw/2}" y="${H-8}" text-anchor="middle">${i+1}</text>`; });
+  rows.forEach((r,i)=>{ const x=pad+i*((W-pad*2)/Math.max(n,1)); const kh=Math.max(0,+r.known_errors||0)/mx*(H-pad*2), nh=Math.max(0,+r.new_errors||0)/mx*(H-pad*2); /* v3.5: a bad row may hold negative counts */ svg+=`<rect x="${x}" y="${H-pad-kh}" width="${bw}" height="${kh}" fill="#79c0ff"/><rect x="${x}" y="${H-pad-kh-nh}" width="${bw}" height="${nh}" fill="#ffa657"/><text x="${x+bw/2}" y="${H-8}" text-anchor="middle">${i+1}</text>`; });
   svg+=`<text x="4" y="12">max ${mx}</text>`; $("chart").innerHTML=svg;
 }
 function clearRuns(msg){ ["kpis","runsTable","chart","verifyOut","csvExpect"].forEach(id=>$(id).innerHTML=""); $("srcNote").innerHTML=msg||""; }
@@ -766,27 +770,28 @@ $("copyTriage").onclick=e=>copyText($("triage").textContent,e.target);
 document.querySelectorAll("[data-copy]").forEach(b=>b.onclick=()=>copyText($(b.dataset.copy).textContent,b));
 
 // ---------- download / feedback links ----------
-if(RELEASE_ZIP_URL){ $("zipLink").href=RELEASE_ZIP_URL; $("zipLink").textContent="v3.4 ZIP 내려받기"; }
+if(RELEASE_ZIP_URL){ $("zipLink").href=RELEASE_ZIP_URL; $("zipLink").textContent="v3.5 ZIP 내려받기"; }
 if(FEEDBACK_FORM_URL){ $("formLink").href=FEEDBACK_FORM_URL; $("formLink").target="_blank"; $("formLink").rel="noopener"; $("formLink").removeAttribute("aria-disabled"); $("formLink").nextElementSibling.remove(); }
 else { $("formLink").classList.add("disabled"); $("formLink").onclick=e=>{ e.preventDefault(); $("fbMsg").textContent="설문 링크는 준비 중입니다. 아래 내용을 복사해 전달해 주세요."; }; }
 $("fbCopy").onclick=e=>{
   const ctx = current ? `마지막으로 본 예시: ${current.file} (판정 ${lastRes?lastRes.verdict:"-"})` : (logName ? "마지막으로 본 것: 내 파일 (이름 생략)" : "판정 기록 없음");
-  const t=["[sim_notify 웹 피드백]","- 해 본 작업: "+$("fbTask").value,"- 막힌 곳: "+$("fbStuck").value,"- 질문: "+$("fbQuestion").value,"- 예상과 다른 결과: "+$("fbDiff").value,"- 환경: "+$("fbEnv").value,"- "+ctx,"- 페이지: 웹 v3.4 / "+new Date().toISOString().slice(0,10)].join("\n");
+  const t=["[sim_notify 웹 피드백]","- 해 본 작업: "+$("fbTask").value,"- 막힌 곳: "+$("fbStuck").value,"- 질문: "+$("fbQuestion").value,"- 예상과 다른 결과: "+$("fbDiff").value,"- 환경: "+$("fbEnv").value,"- "+ctx,"- 페이지: 웹 v3.5 / "+new Date().toISOString().slice(0,10)].join("\n");
   copyText(t,e.target); $("fbMsg").textContent="복사했습니다. 설문이나 메신저에 붙여 넣어 주세요.";
 };
 $("clearLocal").onclick=()=>{ try{ ["known_errors","ntfy_server","ntfy_topic"].forEach(k=>localStorage.removeItem(k)); }catch(e){}
   unsubscribe(); $("ntfyTopic").value=""; ka.value=J.DEFAULT_KNOWN; judge(); $("clearMsg").textContent="지웠습니다 (known 목록은 기본값, 토픽은 비움)."; };
 
 // ---------- live feed: subscribe to the same ntfy topic sim_notify.py posts to (HW5, unchanged behaviour) ----------
-const F={es:null, seen:new Set(), items:[], topic:"", server:""};
+const F={es:null, seen:new Set(), items:[], topic:"", server:"", lastT:0, lost:false};
 function feedMask(t){ return $("feedMask").checked ? J.maskPath(t) : t; }
 function parseNtfy(m){  // ntfy JSON message -> card fields; sim_notify title: "[name] STATUS  exit=..  time=.."
   const title=m.title||"", body=m.message||"";
   const mt=/\[([^\]]+)\]\s+(SUCCESS|FAIL|INTERRUPTED|DONE)\s+exit=(\S+)\s+time=(\S+)/.exec(title);
+  const replay=/\bREPLAY\b/.test(title);   // v3.5: a saved log sent again (sim_notify.py --replay)
   const st=mt?mt[2]:(/(FAIL|SUCCESS|INTERRUPTED)/.exec(title+" "+body)||[])[1]||"INFO";
   const me=/errors=(\d+)(?: \(NEW=(\d+) known=(\d+)\))?\s+warnings=(\d+)/.exec(body);
   return { id:m.id, t:new Date(m.time*1000), name:mt?mt[1]:(title||"(제목 없음)"), status:st, exit:mt?mt[3]:"-", elapsed:mt?mt[4]:"-",
-           errors:me?+me[1]:null, newN:me&&me[2]!==undefined?+me[2]:null, known:me&&me[3]!==undefined?+me[3]:null, warns:me?+me[4]:null, body, title, prio:m.priority||3 };
+           errors:me?+me[1]:null, newN:me&&me[2]!==undefined?+me[2]:null, known:me&&me[3]!==undefined?+me[3]:null, warns:me?+me[4]:null, body, title, prio:m.priority||3, replay };
 }
 function setState(txt,cls){ $("subState").textContent=txt; $("dot").className="dot "+(cls||""); }
 function fmt(d){ const z=n=>String(n).padStart(2,"0"); return `${d.getFullYear()}-${z(d.getMonth()+1)}-${z(d.getDate())} ${z(d.getHours())}:${z(d.getMinutes())}:${z(d.getSeconds())}`; }
@@ -797,7 +802,7 @@ function renderFeed(){
     const bcls=x.status==="SUCCESS"?"b-ok":x.status==="FAIL"?"b-fail":x.status==="INTERRUPTED"?"b-int":"b-done";
     const meta=x.errors!==null?`errors ${x.errors}${x.newN!==null?` (<span class="t-new">NEW ${x.newN}</span> / <span class="t-known">known ${x.known}</span>)`:""} · warnings ${x.warns}`:"";
     const d=document.createElement("div"); d.className="fcard "+cls;
-    d.innerHTML=`<div class="hd"><div><span class="muted">판정</span> <span class="badge ${bcls}">${esc(x.status)}</span> <b>${esc(x.name)}</b> <span class="muted">exit=${esc(x.exit)} · ${esc(x.elapsed)}</span></div><div class="tm">${fmt(x.t)}</div></div>
+    d.innerHTML=`<div class="hd"><div><span class="muted">판정</span> <span class="badge ${bcls}">${esc(x.status)}</span> <b>${esc(x.name)}</b>${x.replay?' <span class="badge b-done" title="저장된 로그를 다시 보낸 것 (실제 실행 아님)">재전송</span>':""} <span class="muted">exit=${esc(x.exit)} · ${esc(x.elapsed)}</span></div><div class="tm">${fmt(x.t)}</div></div>
       <div class="muted" style="margin-top:4px">${meta}</div><pre>${esc(feedMask(x.body)).slice(0,1500)}</pre>`;
     fd.appendChild(d); });
   const n=it.length, f=it.filter(x=>x.status==="FAIL").length, s=it.filter(x=>x.status==="SUCCESS").length, nw=it.reduce((a,x)=>a+(x.newN||0),0), last=it[0];
@@ -805,6 +810,7 @@ function renderFeed(){
 }
 function addMsg(m, live){
   if(m.event!=="message"||F.seen.has(m.id)) return; F.seen.add(m.id);
+  if(m.time>F.lastT) F.lastT=m.time;
   const x=parseNtfy(m); F.items.push(x); renderFeed();
   if(live){ document.title=`(${x.status}) sim_notify`;
     if("Notification" in window && Notification.permission==="granted") new Notification(`${x.status} · ${x.name}`,{ body:feedMask(x.body).split("\n").slice(0,2).join("\n"), tag:m.id }); }
@@ -812,18 +818,30 @@ function addMsg(m, live){
 async function subscribe(){
   const server=$("ntfyServer").value.trim().replace(/\/+$/,""), topic=$("ntfyTopic").value.trim();
   if(!topic){ setState("토픽 이름을 입력하세요","err"); return; }
-  unsubscribe(); F.topic=topic; F.server=server; F.items=[]; F.seen.clear(); renderFeed();
+  unsubscribe(); F.topic=topic; F.server=server; F.items=[]; F.seen.clear(); F.lastT=0; renderFeed();
   try{ localStorage.setItem("ntfy_server",server); localStorage.setItem("ntfy_topic",topic); }catch(e){}
   setState("최근 알림 불러오는 중…");
   try{ const r=await fetch(`${server}/${encodeURIComponent(topic)}/json?poll=1&since=48h`); if(!r.ok) throw new Error("HTTP "+r.status);
        (await r.text()).split("\n").filter(Boolean).forEach(l=>{ try{ addMsg(JSON.parse(l),false);}catch(e){} }); }
   catch(e){ setState("이력 조회 실패: "+e.message+" (서버 주소·토픽 확인)","err"); return; }
   F.es=new EventSource(`${server}/${encodeURIComponent(topic)}/sse`);
-  F.es.onopen=()=>setState(`구독 중: ${server.replace(/^https?:\/\//,"")}/${topic.slice(0,3)}… (실시간)`,"on");
+  F.es.onopen=()=>{ setState(`구독 중: ${server.replace(/^https?:\/\//,"")}/${topic.slice(0,3)}… (실시간)`,"on");
+    if(F.lost){ F.lost=false; catchUp("재연결"); } };
   F.es.onmessage=ev=>{ try{ addMsg(JSON.parse(ev.data),true);}catch(e){} };
-  F.es.onerror=()=>setState("연결 끊김 — 자동 재연결 시도 중","err");
+  F.es.onerror=()=>{ F.lost=true; setState("연결 끊김 — 자동 재연결 시도 중 (다시 붙으면 끊긴 동안 온 알림을 불러옵니다)","err"); };
 }
-function unsubscribe(){ if(F.es){ F.es.close(); F.es=null; } setState("연결 안 됨"); }
+// v3.5 (HW5 feedback): after a reconnect, or when a sleeping tab becomes visible again, fetch what arrived meanwhile
+async function catchUp(why){
+  if(!F.topic) return;
+  const since=F.lastT?String(F.lastT):"48h", before=F.items.length;
+  try{ const r=await fetch(`${F.server}/${encodeURIComponent(F.topic)}/json?poll=1&since=${since}`); if(!r.ok) throw new Error("HTTP "+r.status);
+       (await r.text()).split("\n").filter(Boolean).forEach(l=>{ try{ addMsg(JSON.parse(l),true);}catch(e){} });
+       const n=F.items.length-before;
+       $("catchState").textContent=`${why} ${fmt(new Date()).slice(11)} — 놓친 알림 ${n}건 불러옴`; }
+  catch(e){ $("catchState").textContent=`${why} 후 놓친 알림 확인 실패: ${e.message} ([구독]을 다시 누르세요)`; }
+}
+document.addEventListener("visibilitychange",()=>{ if(document.visibilityState==="visible"&&F.es) catchUp("탭으로 돌아옴"); });
+function unsubscribe(){ if(F.es){ F.es.close(); F.es=null; } F.lost=false; $("catchState").textContent=""; setState("연결 안 됨"); }
 $("subBtn").onclick=subscribe; $("unsubBtn").onclick=unsubscribe; $("feedMask").onchange=renderFeed;
 $("ntfyTopic").onkeydown=e=>{ if(e.key==="Enter") subscribe(); };
 $("notifPerm").onclick=async()=>{ if(!("Notification" in window)){ $("notifPerm").textContent="이 브라우저는 알림 미지원"; return; } const p=await Notification.requestPermission(); $("notifPerm").textContent="브라우저 알림: "+(p==="granted"?"허용됨":p); };
