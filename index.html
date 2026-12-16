@@ -105,6 +105,11 @@
   .why.ok { border-left-color:var(--ok); }
   .knowninfo { font-size:13px; color:var(--muted); margin:2px 0 6px; }
   .codes button.add { color:var(--known); border-style:dashed; }
+  /* v3.3 F11: add-to-known area + risk panel */
+  .addbox { border:1px dashed var(--line); border-radius:8px; padding:10px 12px; margin:6px 0 8px; font-size:14px; }
+  .riskbox { border-left:4px solid var(--muted); background:var(--panel2); border-radius:0 8px 8px 0; padding:10px 14px; margin:8px 0 0; font-size:14px; }
+  .riskbox.danger { border-left-color:var(--fail); } .riskbox.danger > div:nth-child(3) { color:#ffb3ad; }
+  .riskbox.warn { border-left-color:var(--new); } .riskbox.ok { border-left-color:var(--ok); }
   .todo { display:inline-block; font-size:11px; font-weight:800; color:#06111f; background:var(--new); border-radius:4px; padding:0 6px; margin-left:6px; vertical-align:middle; }
   svg text { font-size:10px; fill:var(--muted); }
   /* live feed (HW5) */
@@ -139,7 +144,7 @@
 </head>
 <body>
 <header class="top">
-  <div class="brand"><b>sim_notify</b><span class="ver">v3.2</span><span class="priv">● 로그는 이 브라우저 밖으로 나가지 않습니다</span></div>
+  <div class="brand"><b>sim_notify</b><span class="ver">v3.3</span><span class="priv">● 로그는 이 브라우저 밖으로 나가지 않습니다</span></div>
   <nav class="tabs" id="tabs" aria-label="섹션">
     <a href="#start" data-tab="start">시작하기</a>
     <a href="#try" data-tab="try">로그 판정 체험</a>
@@ -164,7 +169,7 @@
       <li><span class="n">2</span><div><b>내 로그 올려 보기</b><span class="muted">.log / .txt 끌어다 놓기 · 브라우저 밖으로 안 나감</span></div><a class="btn ghost" href="#try">로그 올리러 가기 →</a></li>
       <li><span class="n">3</span><div><b>서버에서 자동 알림 받기</b><span class="muted">서버 쓰는 사람만 · 선택</span></div><a class="btn quiet" href="#download">설치 방법 보기</a></li>
     </ol>
-    <p class="muted">판정 규칙은 서버용 CLI(<code>sim_notify.py</code> v3.2)와 같고, 같은지 자동 검사로 확인했습니다(<a href="#caution">주의사항·한계</a>).</p>
+    <p class="muted">판정 규칙은 서버용 CLI(<code>sim_notify.py</code> v3.3)와 같고, 같은지 자동 검사로 확인했습니다(<a href="#caution">주의사항·한계</a>).</p>
   </div>
 
   <details class="card more">
@@ -251,8 +256,13 @@ NEW errors:
     <div id="compare"></div>
     <h3>에러로 센 줄 <span class="muted">(NEW = 목록에 없는 에러, KNOWN = 승인된 무해 에러)</span></h3>
     <div class="filters" role="group" aria-label="에러 줄 필터"><button data-f="all" aria-pressed="true">전체</button><button data-f="new" aria-pressed="false">NEW만</button><button data-f="known" aria-pressed="false">KNOWN만</button><span class="muted" id="filterInfo"></span></div>
-    <div class="muted">에러 코드별 개수 (누르면 그 코드만 보기) · 무해하다고 판단한 NEW 코드는 <b class="t-known">+ known</b> 을 눌러 목록에 바로 추가할 수 있습니다</div>
+    <div class="muted">에러 코드별 개수 — 누르면 그 코드 줄만 보기 (필터)</div>
     <div class="codes" id="codeSummary"></div>
+    <div class="addbox" id="addBox" hidden>
+      <div><b>known 목록에 추가하기</b> <span class="muted">— <b>무해</b> = 결과물(넷리스트·시뮬 결과)에 영향이 없는 에러만 (예: DFT 미사용, SAIF 파일 없음). <b class="t-fail">첫 에러(근본 원인)와 그 뒤에 따라 나온 연쇄 에러는 넣지 마세요</b> — 진짜 실패가 숨겨집니다.</span></div>
+      <div class="codes" id="addButtons"></div>
+      <div id="addPanel"></div>
+    </div>
     <pre id="matched" class="wrap"></pre>
     <h3>로그 마지막 8줄 <span class="muted">(알림에 들어가는 부분)</span></h3>
     <pre id="tail"></pre>
@@ -323,6 +333,7 @@ python3 sim_notify.py test</pre><button class="quiet" data-copy="c6">복사</but
     </div>
     <div class="muted"><span class="dot" id="dot"></span><span id="subState">연결 안 됨</span></div>
     <div class="kpis" id="feedKpis" style="display:none"></div>
+    <p class="muted" id="feedNote">여기 뜬 알림은 모두 <b>전송에 성공한</b> 알림입니다. 카드의 SUCCESS / FAIL 은 <b>로그 판정 결과</b>입니다 (예: 예시 로그 02_sim_fail 은 일부러 FAIL). 전송이 실패하면 알림이 오지 않고, 보낸 터미널에 <code>send failed … (3/3)</code> 가 찍힙니다.</p>
     <div class="feed" id="feed"><div class="muted">토픽을 입력하고 [구독]을 누르면 최근 48시간 알림을 불러오고, 새 알림은 실시간으로 여기에 뜹니다. 서버에서 <code>python3 sim_notify.py test</code> 로 바로 시험할 수 있습니다.</div></div>
   </div>
 </section>
@@ -349,9 +360,9 @@ python3 sim_notify.py test</pre><button class="quiet" data-copy="c6">복사</but
     <h2>다운로드</h2>
     <div class="grid3">
       <div>
-        <h3>패키지 ZIP <span class="badge b-ok" id="zipBadge">v3.2 (2026-12-16)</span></h3>
-        <p class="muted">sim_notify.py, known_errors.txt 예시, 스킬(SKILL.md), 시험 로그 묶음. GitHub Release v3.2 로 공개되었습니다 (2026-12-16).</p>
-        <p class="warn">압축을 풀면 <code>sim_notify_v3.2</code> 폴더 <b>안에</b> <code>sim_notify_v3.2</code> 폴더가 한 번 더 생길 수 있습니다(Windows "압축 풀기"). 명령은 <code>sim_notify.py</code> 가 보이는 안쪽 폴더에서 실행하세요 — <code>dir</code>(Windows) / <code>ls</code> 로 확인.</p>
+        <h3>패키지 ZIP <span class="badge b-ok" id="zipBadge">v3.3 (2026-12-16)</span></h3>
+        <p class="muted">sim_notify.py, known_errors.txt 예시, 스킬(SKILL.md), 시험 로그 묶음. GitHub Release v3.3 로 공개되었습니다 (2026-12-16).</p>
+        <p class="warn">압축을 풀면 <code>sim_notify_v3.3</code> 폴더 <b>안에</b> <code>sim_notify_v3.3</code> 폴더가 한 번 더 생길 수 있습니다(Windows "압축 풀기"). 명령은 <code>sim_notify.py</code> 가 보이는 안쪽 폴더에서 실행하세요 — <code>dir</code>(Windows) / <code>ls</code> 로 확인.</p>
         <a class="btn" id="zipLink" href="https://github.com/JeonKyungwook/sim_notify/releases" target="_blank" rel="noopener">Release 페이지 열기</a>
       </div>
       <div>
@@ -452,7 +463,7 @@ python3 sim_notify.py verify --runs runs.csv</pre><button class="quiet" data-cop
   </div>
 </section>
 </main>
-<footer>sim_notify — 연세대 AI+X 기말 프로젝트 · 판정 규칙: sim_notify.py v3.2 PROFILES · 이 페이지는 정적 파일만으로 동작합니다 (서버·DB 없음)</footer>
+<footer>sim_notify — 연세대 AI+X 기말 프로젝트 · 판정 규칙: sim_notify.py v3.3 PROFILES · 이 페이지는 정적 파일만으로 동작합니다 (서버·DB 없음)</footer>
 
 <script src="judge.js"></script>
 <script>
@@ -461,7 +472,7 @@ const J = window.SimJudge;
 const $ = id => document.getElementById(id);
 function esc(t){ return String(t).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c])); }
 // TODO(user): set these when the GitHub Release ZIP and the survey form exist
-const RELEASE_ZIP_URL = "https://github.com/JeonKyungwook/sim_notify/releases/download/v3.2/sim_notify_v3.2.zip";   // e.g. https://github.com/JeonKyungwook/sim_notify/releases/download/v3.0/sim_notify.zip
+const RELEASE_ZIP_URL = "https://github.com/JeonKyungwook/sim_notify/releases/download/v3.3/sim_notify_v3.3.zip";   // e.g. https://github.com/JeonKyungwook/sim_notify/releases/download/v3.0/sim_notify.zip
 const FEEDBACK_FORM_URL = ""; // e.g. a Google Form link
 
 // ---------- tabs (hash routing: #tab or #tab/arg) ----------
@@ -557,8 +568,14 @@ function knownSource(){
   return `바꾼 뒤 아직 저장 안 한 목록 (${n}개 패턴)`;
 }
 function renderKnownInfo(){
-  $("knownInfo").innerHTML = `판정에 쓴 known 목록: <b>${esc(knownSource())}</b> · <a href="#known">목록 보기·편집</a> · <button class="quiet" id="kiReset">기본값으로</button>${addedMsg?`<div class="note okbox" style="margin:6px 0 0">${addedMsg}</div>`:""}`;
-  $("kiReset").onclick=()=>{ addedMsg=""; $("resetKnown").click(); };
+  const src=knownSource(), isDefault=src.startsWith("기본 목록");
+  // v3.3 F10 (user test 2: the plain-text notice was ignored): a non-default list gets a yellow box and a prominent button
+  $("knownInfo").innerHTML = (isDefault
+    ? `판정에 쓴 known 목록: <b>${esc(src)}</b> · <a href="#known">목록 보기·편집</a> · <button class="quiet" id="kiReset">기본값으로</button>`
+    : `<div class="note warnbox kiwarn">⚠ 판정에 쓴 known 목록: <b>${esc(src)}</b><br>기본 목록이 아닙니다. 직접 불러오거나 추가한 목록이면 그대로 두고, <b>모르는 목록이면</b> (다른 사람이 쓰던 PC 등) 기본값으로 되돌린 뒤 다시 보세요.
+        <div class="row" style="margin:6px 0 0"><button id="kiReset">기본 목록으로 다시 판정</button><a class="btn quiet" href="#known">목록 보기·편집</a></div></div>`)
+    + (addedMsg?`<div class="note okbox" style="margin:6px 0 0">${addedMsg}</div>`:"");
+  $("kiReset").onclick=()=>{ addedMsg=""; closeAddPanel(); $("resetKnown").click(); };
 }
 // v3.2 F07: "+ known" on a NEW code appends a message-level pattern built from its first NEW line
 let addedMsg="";
@@ -567,6 +584,37 @@ function patternFor(line){
   let m=line.replace(/^\s*(Error|ERROR|Warning)\s*[:-]\s*/,"").replace(/^\s*Error-\[\w+\]\s*/,"").trim();
   if(m.length>90) m=m.slice(0,90);
   return reEsc(m).replace(/#/g,".");
+}
+// v3.3 F11 (user test 2: U2-U4 approved cascade / real / root-cause errors with one click):
+// [+ known] first opens a panel with the evidence and a risk note; adding takes a second, explicit click.
+const ROOT_RE=/\bVER-\d+|syntax error|\.(s?v|vhd|vhdl)\b/i;   // RTL source / syntax problems: usually the real cause
+const HARMLESS_RE=/dft|scan|test model|ctl model|saif|toggle rate|no model found/i;   // typical "feature not used in this flow"
+function riskOf(code){
+  const lines=lastRes.newLines.filter(x=>errCode(x.l)===code), first=lines[0];
+  const firstNew=lastRes.newLines[0], rootNew=lastRes.newLines.find(x=>ROOT_RE.test(x.l));
+  const harmless=HARMLESS_RE.test(first.l);
+  if(ROOT_RE.test(first.l) && first===firstNew) return {lv:"danger", lines, first, msg:`<b>근본 원인일 수 있습니다.</b> 로그의 첫 NEW 에러(L${first.i})이고 RTL·파일 문법 문제입니다. 이걸 known 에 넣으면 진짜 실패가 숨겨집니다. 보통은 RTL 을 고쳐야 하는 에러입니다.`};
+  if(!harmless && rootNew && rootNew.i < first.i) return {lv:"warn", lines, first, msg:`<b>연쇄 에러일 수 있습니다.</b> 앞의 L${rootNew.i} (${esc(errCode(rootNew.l))}) 때문에 따라 나온 에러일 가능성이 큽니다. 근본 원인을 고치면 함께 사라지므로 known 에 넣지 않는 것이 보통입니다.`};
+  if(!harmless && lines.length>=5) return {lv:"warn", lines, first, msg:`<b>같은 에러가 ${lines.length}줄 반복됩니다.</b> 실제 문제일 가능성이 있습니다. 메시지를 읽고 결과물에 영향이 없다고 확신할 때만 추가하세요.`};
+  if(harmless) return {lv:"ok", lines, first, msg:`흔히 무해한 종류입니다 (DFT 미사용·SAIF 없음처럼 이 흐름에서 쓰지 않는 기능). 이 흐름에서 정말 쓰지 않는 기능이면 추가해도 됩니다.`};
+  return {lv:"info", lines, first, msg:`이 에러가 결과물(넷리스트·시뮬 결과)에 영향이 없다고 판단될 때만 추가하세요.`};
+}
+let addCode=null;
+function closeAddPanel(){ addCode=null; if($("addPanel")) $("addPanel").innerHTML=""; }
+function openAddPanel(code){
+  if(!lastRes) return;
+  const r=riskOf(code); addCode=code;
+  const cls={danger:"riskbox danger",warn:"riskbox warn",ok:"riskbox ok",info:"riskbox"}[r.lv];
+  const label={danger:"근본 원인일 수 있지만 그래도 추가",warn:"확인했고 그래도 추가",ok:"추가",info:"추가"}[r.lv];
+  $("addPanel").innerHTML=`<div class="${cls}" data-risk="${r.lv}">
+    <div><b>${esc(code)}</b> · NEW ${r.lines.length}줄 · 첫 줄 L${r.first.i}</div>
+    <pre class="wrap" style="max-height:90px;margin:6px 0">${esc(r.first.l.slice(0,200))}</pre>
+    <div>${r.msg}</div>
+    <div class="muted" style="margin-top:4px">추가될 패턴: <code>${esc(patternFor(r.first.l))}</code></div>
+    <div class="row"><button id="addConfirm" class="${r.lv==="danger"||r.lv==="warn"?"ghost":""}">${label}</button><button class="quiet" id="addCancel">취소</button></div></div>`;
+  $("addConfirm").onclick=()=>{ const c=addCode; closeAddPanel(); addKnownFromCode(c); };
+  $("addCancel").onclick=closeAddPanel;
+  $("addPanel").scrollIntoView({behavior:"smooth", block:"nearest"});
 }
 function addKnownFromCode(code){
   if(!lastRes) return;
@@ -596,9 +644,12 @@ function renderCodes(res){
   if(FILT.code&&!c.has(FILT.code)) FILT.code=null;
   const items=[...c.entries()].sort((a,b)=>b[1].n-a[1].n);
   $("codeSummary").innerHTML = items.length ? items.map(([k,o])=>`<button class="${o.newN?"n":"k"}" data-code="${esc(k)}" aria-pressed="${FILT.code===k}" title="NEW ${o.newN} / KNOWN ${o.n-o.newN}">${esc(k)} ×${o.n}${o.newN&&o.newN<o.n?` (NEW ${o.newN})`:""}${o.newN?"":" KNOWN"}</button>`).join("") : '<span class="muted">(없음)</span>';
-  $("codeSummary").innerHTML += items.filter(([k,o])=>o.newN).map(([k])=>`<button class="add" data-add="${esc(k)}" title="${esc(k)} 의 첫 NEW 줄 메시지를 known 목록에 추가">+ known: ${esc(k)}</button>`).join("");
+  const adds=items.filter(([k,o])=>o.newN);
+  $("addBox").hidden = !adds.length;
+  $("addButtons").innerHTML = adds.map(([k,o])=>`<button class="add" data-add="${esc(k)}" title="${esc(k)} 를 known 에 넣기 전에 확인 화면 열기">+ known: ${esc(k)} <span class="muted">(${o.newN}줄)</span></button>`).join("");
   $("codeSummary").querySelectorAll("button[data-code]").forEach(b=>b.onclick=()=>{ FILT.code = FILT.code===b.dataset.code ? null : b.dataset.code; renderCodes(lastRes); renderMatched(); });
-  $("codeSummary").querySelectorAll("button[data-add]").forEach(b=>b.onclick=()=>addKnownFromCode(b.dataset.add));
+  $("addButtons").querySelectorAll("button[data-add]").forEach(b=>b.onclick=()=>openAddPanel(b.dataset.add));
+  if(addCode && !adds.some(([k])=>k===addCode)) closeAddPanel();
 }
 function renderMatched(){
   if(!lastRes) return;
@@ -700,12 +751,12 @@ $("copyTriage").onclick=e=>copyText($("triage").textContent,e.target);
 document.querySelectorAll("[data-copy]").forEach(b=>b.onclick=()=>copyText($(b.dataset.copy).textContent,b));
 
 // ---------- download / feedback links ----------
-if(RELEASE_ZIP_URL){ $("zipLink").href=RELEASE_ZIP_URL; $("zipLink").textContent="v3.2 ZIP 내려받기"; }
+if(RELEASE_ZIP_URL){ $("zipLink").href=RELEASE_ZIP_URL; $("zipLink").textContent="v3.3 ZIP 내려받기"; }
 if(FEEDBACK_FORM_URL){ $("formLink").href=FEEDBACK_FORM_URL; $("formLink").target="_blank"; $("formLink").rel="noopener"; $("formLink").removeAttribute("aria-disabled"); $("formLink").nextElementSibling.remove(); }
 else { $("formLink").classList.add("disabled"); $("formLink").onclick=e=>{ e.preventDefault(); $("fbMsg").textContent="설문 링크는 준비 중입니다. 아래 내용을 복사해 전달해 주세요."; }; }
 $("fbCopy").onclick=e=>{
   const ctx = current ? `마지막으로 본 예시: ${current.file} (판정 ${lastRes?lastRes.verdict:"-"})` : (logName ? "마지막으로 본 것: 내 파일 (이름 생략)" : "판정 기록 없음");
-  const t=["[sim_notify 웹 피드백]","- 해 본 작업: "+$("fbTask").value,"- 막힌 곳: "+$("fbStuck").value,"- 질문: "+$("fbQuestion").value,"- 예상과 다른 결과: "+$("fbDiff").value,"- 환경: "+$("fbEnv").value,"- "+ctx,"- 페이지: 웹 v3.2 / "+new Date().toISOString().slice(0,10)].join("\n");
+  const t=["[sim_notify 웹 피드백]","- 해 본 작업: "+$("fbTask").value,"- 막힌 곳: "+$("fbStuck").value,"- 질문: "+$("fbQuestion").value,"- 예상과 다른 결과: "+$("fbDiff").value,"- 환경: "+$("fbEnv").value,"- "+ctx,"- 페이지: 웹 v3.3 / "+new Date().toISOString().slice(0,10)].join("\n");
   copyText(t,e.target); $("fbMsg").textContent="복사했습니다. 설문이나 메신저에 붙여 넣어 주세요.";
 };
 $("clearLocal").onclick=()=>{ try{ ["known_errors","ntfy_server","ntfy_topic"].forEach(k=>localStorage.removeItem(k)); }catch(e){}
@@ -731,7 +782,7 @@ function renderFeed(){
     const bcls=x.status==="SUCCESS"?"b-ok":x.status==="FAIL"?"b-fail":x.status==="INTERRUPTED"?"b-int":"b-done";
     const meta=x.errors!==null?`errors ${x.errors}${x.newN!==null?` (<span class="t-new">NEW ${x.newN}</span> / <span class="t-known">known ${x.known}</span>)`:""} · warnings ${x.warns}`:"";
     const d=document.createElement("div"); d.className="fcard "+cls;
-    d.innerHTML=`<div class="hd"><div><span class="badge ${bcls}">${esc(x.status)}</span> <b>${esc(x.name)}</b> <span class="muted">exit=${esc(x.exit)} · ${esc(x.elapsed)}</span></div><div class="tm">${fmt(x.t)}</div></div>
+    d.innerHTML=`<div class="hd"><div><span class="muted">판정</span> <span class="badge ${bcls}">${esc(x.status)}</span> <b>${esc(x.name)}</b> <span class="muted">exit=${esc(x.exit)} · ${esc(x.elapsed)}</span></div><div class="tm">${fmt(x.t)}</div></div>
       <div class="muted" style="margin-top:4px">${meta}</div><pre>${esc(feedMask(x.body)).slice(0,1500)}</pre>`;
     fd.appendChild(d); });
   const n=it.length, f=it.filter(x=>x.status==="FAIL").length, s=it.filter(x=>x.status==="SUCCESS").length, nw=it.reduce((a,x)=>a+(x.newN||0),0), last=it[0];
