@@ -92,6 +92,19 @@
   .note { border-left:4px solid var(--accent); background:var(--panel2); padding:10px 14px; border-radius:0 8px 8px 0; margin:10px 0; font-size:14px; }
   .note.warnbox { border-left-color:var(--new); }
   .note.okbox { border-left-color:var(--ok); }
+  /* v3.2 F01: first screen = 3 numbered action rows */
+  .startsteps { list-style:none; padding:0; margin:14px 0 8px; display:flex; flex-direction:column; gap:10px; }
+  .startsteps li { display:flex; align-items:center; gap:14px; background:rgba(11,15,20,.55); border:1px solid var(--line); border-radius:10px; padding:10px 14px; }
+  .startsteps .n { flex:0 0 32px; height:32px; border-radius:50%; background:var(--accent); color:#06111f; font-weight:900; display:flex; align-items:center; justify-content:center; }
+  .startsteps li > div { flex:1 1 auto; display:flex; flex-direction:column; } .startsteps li > div b { font-size:16px; }
+  details.more > summary { cursor:pointer; padding:2px 0; } details.more[open] > summary { margin-bottom:12px; }
+  details.more .card { background:var(--panel2); }
+  /* v3.2 F02: own-log upload box first and highlighted */
+  .drop.main { border:2px dashed var(--accent); background:rgba(88,166,255,.07); color:var(--text); padding:22px; font-size:15px; }
+  .why { border-left:4px solid var(--fail); background:var(--panel2); padding:9px 14px; border-radius:0 8px 8px 0; margin:6px 0 4px; font-size:14.5px; }
+  .why.ok { border-left-color:var(--ok); }
+  .knowninfo { font-size:13px; color:var(--muted); margin:2px 0 6px; }
+  .codes button.add { color:var(--known); border-style:dashed; }
   .todo { display:inline-block; font-size:11px; font-weight:800; color:#06111f; background:var(--new); border-radius:4px; padding:0 6px; margin-left:6px; vertical-align:middle; }
   svg text { font-size:10px; fill:var(--muted); }
   /* live feed (HW5) */
@@ -117,6 +130,7 @@
     nav.tabs a { padding:6px 9px; font-size:13.5px; border-radius:6px; border-bottom-width:2px; }
     pre { white-space:pre-wrap; overflow-wrap:anywhere; }
     .hero { padding:18px 16px; } h1 { font-size:22px; }
+    .startsteps li { flex-wrap:wrap; } .startsteps li > button, .startsteps li > .btn { width:100%; }
     .card { padding:14px 14px; }
     .row > button, .row > .btn { flex:1 1 auto; }
     input[type=text] { width:100% !important; }
@@ -125,7 +139,7 @@
 </head>
 <body>
 <header class="top">
-  <div class="brand"><b>sim_notify</b><span class="ver">v3.1</span><span class="priv">● 로그는 이 브라우저 밖으로 나가지 않습니다</span></div>
+  <div class="brand"><b>sim_notify</b><span class="ver">v3.2</span><span class="priv">● 로그는 이 브라우저 밖으로 나가지 않습니다</span></div>
   <nav class="tabs" id="tabs" aria-label="섹션">
     <a href="#start" data-tab="start">시작하기</a>
     <a href="#try" data-tab="try">로그 판정 체험</a>
@@ -143,23 +157,25 @@
 <!-- ============ 시작하기 ============ -->
 <section class="tab" id="tab-start" data-tab="start">
   <div class="card hero">
-    <h1>시뮬레이션·합성이 끝나면 휴대폰으로 "성공/실패 + 에러 수"를 알려 주는 알리미</h1>
-    <p class="lead">VCS·Xcelium 시뮬레이션과 Design Compiler 합성 로그를 <b>정해진 규칙</b>으로 판정하고, 끝나는 순간 ntfy / Slack / Discord 로 알림 1건을 보냅니다. 창을 지켜보지 않아도 됩니다.</p>
-    <div class="row">
-      <button id="heroTry">예시로 바로 써보기 (xcelium_fail.log) →</button>
-      <a class="btn ghost" href="#download">내 서버에서 쓰기</a>
-      <a class="btn quiet" href="#caution">주의사항 먼저 보기</a>
-    </div>
-    <p class="muted">설치 없이 이 페이지에서 예시 로그를 판정해 볼 수 있습니다. 판정 규칙은 서버용 CLI(<code>sim_notify.py</code> v3.1)와 같고, 같은지 자동 검사로 확인했습니다(<a href="#caution">한계</a>).</p>
+    <h1>로그를 넣으면 "성공 / 실패"를 판정하고, 서버 작업이 끝나면 휴대폰으로 알려 줍니다</h1>
+    <p class="lead">시뮬레이션·합성을 <b>직접 돌릴 필요 없습니다.</b> 이 페이지에서는 이미 있는 로그 파일(예시 또는 내 파일)만 넣어 보면 됩니다.</p>
+    <ol class="startsteps" aria-label="처음 쓰는 순서">
+      <li><span class="n">1</span><div><b>예시로 판정해 보기</b><span class="muted">버튼 한 번 · 1분</span></div><button id="heroTry">예시 판정하기 →</button></li>
+      <li><span class="n">2</span><div><b>내 로그 올려 보기</b><span class="muted">.log / .txt 끌어다 놓기 · 브라우저 밖으로 안 나감</span></div><a class="btn ghost" href="#try">로그 올리러 가기 →</a></li>
+      <li><span class="n">3</span><div><b>서버에서 자동 알림 받기</b><span class="muted">서버 쓰는 사람만 · 선택</span></div><a class="btn quiet" href="#download">설치 방법 보기</a></li>
+    </ol>
+    <p class="muted">판정 규칙은 서버용 CLI(<code>sim_notify.py</code> v3.2)와 같고, 같은지 자동 검사로 확인했습니다(<a href="#caution">주의사항·한계</a>).</p>
   </div>
 
+  <details class="card more">
+    <summary><b>더 알아보기</b> <span class="muted">— 알림 예시, 입력 항목, 사용 조건, 판정 규칙 (처음엔 건너뛰어도 됩니다)</span></summary>
   <div class="grid2">
     <div class="card">
-      <h2>이렇게 쓰세요 (3단계)</h2>
+      <h2>이 도구가 하는 일</h2>
       <ol class="steps">
-        <li><b>예시로 판정해 보기</b> — <a href="#try">로그 판정 체험</a>에서 예시를 골라 기대 결과와 실제 결과가 같은지 봅니다. (1분)</li>
-        <li><b>내 로그로 확인하기</b> — 내 시뮬·합성 로그를 끌어다 놓고, 무해한 에러는 <a href="#known">known_errors</a>에 사람이 승인해 추가합니다. 로그는 브라우저 안에서만 읽습니다.</li>
-        <li><b>서버에서 자동 알림 받기</b> — <a href="#download">다운로드·서버 설치</a>대로 <code>sim_notify.py</code> 한 파일을 서버에 두고 평소 명령 앞에 붙입니다. 알림은 휴대폰 ntfy 앱이나 <a href="#live">실시간 알림</a> 탭에서 받습니다.</li>
+        <li><b>규칙으로 판정</b> — VCS·Xcelium 시뮬레이션과 Design Compiler 합성 로그에서 에러 줄을 세어 SUCCESS / FAIL 을 정합니다.</li>
+        <li><b>아는 에러 빼기</b> — 무해하다고 사람이 승인한 에러는 <a href="#known">known 목록</a>에 넣어 판정에서 뺍니다. 목록에 없는 에러만 NEW 로 셉니다.</li>
+        <li><b>끝나면 알림 1건</b> — 서버에서 <code>sim_notify.py</code> 를 평소 명령 앞에 붙이면, 끝나는 순간 ntfy / Slack / Discord 로 알림을 보냅니다.</li>
       </ol>
     </div>
     <div class="card">
@@ -209,30 +225,33 @@ NEW errors:
       </ul>
     </div>
   </div>
+  </details>
 </section>
 
 <!-- ============ 로그 판정 체험 ============ -->
 <section class="tab" id="tab-try" data-tab="try">
   <div class="card">
-    <h2>로그 판정 체험 — 예시를 골라 기대 결과와 비교하기</h2>
-    <p class="muted">예시는 모두 합성(가짜) 로그입니다. 카드 아래 "기대"는 서버 CLI(<code>python sim_notify.py check --known known_errors.txt --new-only</code>)가 낸 결과입니다. 이 페이지의 결과가 같으면 ✔ 가 표시됩니다.</p>
-    <div class="samples" id="samples"><div class="muted">예시 목록을 불러오는 중…</div></div>
-    <h3>또는 내 로그 올리기</h3>
-    <label class="drop" id="logDrop">시뮬·합성 로그(.log/.txt)를 여기에 끌어다 놓거나 눌러서 선택 — 파일은 이 브라우저 안에서만 읽습니다 <input type="file" id="logFile" accept=".log,.txt,text/plain" hidden></label>
+    <h2>로그 판정 체험</h2>
+    <h3 style="margin-top:4px">① 내 로그 올리기</h3>
+    <label class="drop main" id="logDrop"><b>여기를 눌러 로그 파일(.log / .txt)을 고르거나, 파일을 끌어다 놓으세요</b><br><span class="muted">파일은 이 브라우저 안에서만 읽고 어디에도 보내지 않습니다</span> <input type="file" id="logFile" accept=".log,.txt,text/plain" hidden></label>
     <div class="row">
       <span class="muted">프로파일</span>
       <select id="profile"><option value="auto">auto (자동 감지)</option><option value="vcs">vcs</option><option value="xcelium">xcelium</option><option value="dc">dc</option></select>
       <label class="muted"><input type="checkbox" id="newOnly" checked> --new-only (NEW 에러가 있을 때만 FAIL)</label>
     </div>
+    <h3>② 또는 예시 로그 고르기</h3>
+    <p class="muted">예시는 모두 합성(가짜) 로그입니다. 카드 아래 "기대"는 서버 CLI(<code>python sim_notify.py check --known known_errors.txt --new-only</code>)가 낸 결과입니다. 이 페이지의 결과가 같으면 ✔ 가 표시됩니다.</p>
+    <div class="samples" id="samples"><div class="muted">예시 목록을 불러오는 중…</div></div>
   </div>
 
   <div class="card" id="resultCard" hidden>
     <h2 id="resultTitle">판정 결과</h2>
     <div id="judge"></div>
+    <div id="knownInfo" class="knowninfo"></div>
     <div id="compare"></div>
     <h3>에러로 센 줄 <span class="muted">(NEW = 목록에 없는 에러, KNOWN = 승인된 무해 에러)</span></h3>
     <div class="filters" role="group" aria-label="에러 줄 필터"><button data-f="all" aria-pressed="true">전체</button><button data-f="new" aria-pressed="false">NEW만</button><button data-f="known" aria-pressed="false">KNOWN만</button><span class="muted" id="filterInfo"></span></div>
-    <div class="muted">에러 코드별 개수 (누르면 그 코드만 보기)</div>
+    <div class="muted">에러 코드별 개수 (누르면 그 코드만 보기) · 무해하다고 판단한 NEW 코드는 <b class="t-known">+ known</b> 을 눌러 목록에 바로 추가할 수 있습니다</div>
     <div class="codes" id="codeSummary"></div>
     <pre id="matched" class="wrap"></pre>
     <h3>로그 마지막 8줄 <span class="muted">(알림에 들어가는 부분)</span></h3>
@@ -287,6 +306,13 @@ NEW errors:
 <section class="tab" id="tab-live" data-tab="live">
   <div class="card">
     <h2>실시간 알림 — 서버의 sim_notify.py 가 보낸 알림을 이 페이지에서 받기</h2>
+    <div class="note warnbox"><b>여기에 넣는 토픽은 "받기"용입니다.</b> 알림을 <b>보내는</b> 쪽(서버나 내 PC의 <code>sim_notify.py</code>)은 이 페이지를 모릅니다. 보내는 터미널에서 같은 토픽을 환경변수로 따로 넣어야 합니다:
+      <div class="code"><pre id="c6"># Linux / macOS
+export SIM_NOTIFY_WEBHOOK=https://ntfy.sh/&lt;토픽&gt;
+# Windows PowerShell
+$env:SIM_NOTIFY_WEBHOOK="https://ntfy.sh/&lt;토픽&gt;"
+# 그다음 (화면에 'not set' 이 안 나오고 'sent via ntfy (HTTP 200)' 이 나오면 성공)
+python3 sim_notify.py test</pre><button class="quiet" data-copy="c6">복사</button></div></div>
     <p class="muted">서버는 ntfy 토픽으로 알림을 보내고, 이 페이지가 그 토픽을 구독합니다. 토픽 이름은 비밀번호처럼 다루세요: 페이지 코드에 없고 입력한 브라우저(localStorage)에만 저장됩니다. 이 탭에서만 ntfy 서버에 접속합니다.</p>
     <div class="row">
       <input type="text" id="ntfyServer" value="https://ntfy.sh" style="width:180px" aria-label="ntfy 서버 주소">
@@ -323,8 +349,9 @@ NEW errors:
     <h2>다운로드</h2>
     <div class="grid3">
       <div>
-        <h3>패키지 ZIP <span class="badge b-ok" id="zipBadge">v3.1 (2026-12-13)</span></h3>
-        <p class="muted">sim_notify.py, known_errors.txt 예시, 스킬(SKILL.md), 시험 로그 묶음. GitHub Release v3.1 로 공개되었습니다 (2026-12-13). 풀면 <code>sim_notify_v3.1/</code> 폴더가 생깁니다.</p>
+        <h3>패키지 ZIP <span class="badge b-ok" id="zipBadge">v3.2 (2026-12-16)</span></h3>
+        <p class="muted">sim_notify.py, known_errors.txt 예시, 스킬(SKILL.md), 시험 로그 묶음. GitHub Release v3.2 로 공개되었습니다 (2026-12-16).</p>
+        <p class="warn">압축을 풀면 <code>sim_notify_v3.2</code> 폴더 <b>안에</b> <code>sim_notify_v3.2</code> 폴더가 한 번 더 생길 수 있습니다(Windows "압축 풀기"). 명령은 <code>sim_notify.py</code> 가 보이는 안쪽 폴더에서 실행하세요 — <code>dir</code>(Windows) / <code>ls</code> 로 확인.</p>
         <a class="btn" id="zipLink" href="https://github.com/JeonKyungwook/sim_notify/releases" target="_blank" rel="noopener">Release 페이지 열기</a>
       </div>
       <div>
@@ -346,10 +373,11 @@ NEW errors:
     <ol class="steps">
       <li><b>받기</b> — 서버에 <code>sim_notify.py</code> 한 파일만 있으면 됩니다.
         <div class="code"><pre id="c1">git clone https://github.com/JeonKyungwook/sim_notify.git
-cd sim_notify
+cd sim_notify            # ZIP이면: sim_notify.py 가 보이는 폴더로 (dir / ls 로 확인)
 python3 sim_notify.py check --log tests/logs/fail.log   # 설치 확인: FAIL, errors=2 가 나오면 정상</pre><button class="quiet" data-copy="c1">복사</button></div></li>
       <li><b>알림 채널 연결</b> — 휴대폰에 ntfy 앱을 깔고 추측하기 어려운 토픽을 구독한 뒤, 서버에 환경변수로만 넣습니다(코드·저장소에 쓰지 않기).
         <div class="code"><pre id="c2">export SIM_NOTIFY_WEBHOOK=https://ntfy.sh/&lt;topic&gt;   # Slack/Discord 웹훅 URL도 가능
+# Windows PowerShell 이면: $env:SIM_NOTIFY_WEBHOOK="https://ntfy.sh/&lt;topic&gt;"  (창을 새로 열면 다시 입력)
 python3 sim_notify.py test                            # 휴대폰에 테스트 알림 1건</pre><button class="quiet" data-copy="c2">복사</button></div></li>
       <li><b>평소 명령 앞에 붙이기</b> — 끝나면 알림 1건, runs.csv 에 1행.
         <div class="note" id="pyNote">Windows PC에서 시험할 때는 <code>python</code>, Linux 서버에서는 <code>python3</code> 로 실행하세요 (Windows의 <code>python3</code> 은 Microsoft Store 안내만 띄우고 끝납니다).</div>
@@ -424,7 +452,7 @@ python3 sim_notify.py verify --runs runs.csv</pre><button class="quiet" data-cop
   </div>
 </section>
 </main>
-<footer>sim_notify — 연세대 AI+X 기말 프로젝트 · 판정 규칙: sim_notify.py v3.1 PROFILES · 이 페이지는 정적 파일만으로 동작합니다 (서버·DB 없음)</footer>
+<footer>sim_notify — 연세대 AI+X 기말 프로젝트 · 판정 규칙: sim_notify.py v3.2 PROFILES · 이 페이지는 정적 파일만으로 동작합니다 (서버·DB 없음)</footer>
 
 <script src="judge.js"></script>
 <script>
@@ -433,7 +461,7 @@ const J = window.SimJudge;
 const $ = id => document.getElementById(id);
 function esc(t){ return String(t).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c])); }
 // TODO(user): set these when the GitHub Release ZIP and the survey form exist
-const RELEASE_ZIP_URL = "https://github.com/JeonKyungwook/sim_notify/releases/download/v3.1/sim_notify_v3.1.zip";   // e.g. https://github.com/JeonKyungwook/sim_notify/releases/download/v3.0/sim_notify.zip
+const RELEASE_ZIP_URL = "https://github.com/JeonKyungwook/sim_notify/releases/download/v3.2/sim_notify_v3.2.zip";   // e.g. https://github.com/JeonKyungwook/sim_notify/releases/download/v3.0/sim_notify.zip
 const FEEDBACK_FORM_URL = ""; // e.g. a Google Form link
 
 // ---------- tabs (hash routing: #tab or #tab/arg) ----------
@@ -471,7 +499,7 @@ async function loadSample(id){
   const s = MANIFEST.logs.find(x=>x.id===id); if(!s) return;
   try{ const r=await fetch("samples/"+s.file); if(!r.ok) throw new Error("HTTP "+r.status); logText=await r.text(); }
   catch(e){ $("resultCard").hidden=false; $("judge").innerHTML=`<div class="warn">예시를 불러오지 못했습니다: ${esc(e.message)}</div>`; return; }
-  logName=s.file; current=s; $("profile").value=s.profile||"auto";
+  logName=s.file; current=s; addedMsg=""; $("profile").value=s.profile||"auto";
   document.querySelectorAll(".sample").forEach(b=>b.setAttribute("aria-pressed", String(b.dataset.id===id)));
   judge();
   if(location.hash.startsWith("#try")) $("resultCard").scrollIntoView({behavior:"smooth", block:"start"});
@@ -496,6 +524,7 @@ function judge(){
     <div class="row" style="gap:14px"><span class="verdict-big ${vcls}">${res.verdict}</span>
       <span class="muted">${res.verdict==="SUCCESS" ? "완료 마커가 있고 "+(newOnly?"NEW 에러가 없습니다.":"에러 줄이 없습니다.") :
         (!res.done ? "완료 마커가 로그 끝 20줄 안에 없습니다 (중단·멈춤·컴파일 실패)." : (newOnly ? "목록에 없는 NEW 에러가 있습니다." : "에러 줄이 있습니다."))}</span></div>
+    ${whyLine(res, newOnly)}
     <div class="kpis">
       <div class="kpi"><div class="v">${res.profile}</div><div class="l">프로파일 ${$("profile").value==="auto"?"(자동 감지)":"(지정)"}</div></div>
       <div class="kpi"><div class="v">${res.done?"있음":"없음"}</div><div class="l">완료 마커</div></div>
@@ -503,10 +532,51 @@ function judge(){
       <div class="kpi"><div class="v"><span class="t-new">${res.newLines.length}</span> / <span class="t-known">${res.knownLines.length}</span></div><div class="l">NEW / known</div></div>
       <div class="kpi"><div class="v">${res.warnings}</div><div class="l">warnings · ${res.lineCount}줄</div></div>
     </div>`;
+  renderKnownInfo();
+  if($("showNew")) $("showNew").onclick=()=>{ FILT.kind="new"; FILT.code=null; renderCodes(lastRes); renderMatched(); $("matched").scrollIntoView({behavior:"smooth", block:"center"}); };
   renderCompare(res, newOnly);
   renderCodes(res); renderMatched();
   $("tail").textContent = res.tail.join("\n");
   renderTriage();
+}
+// v3.2 F03: one sentence saying exactly why the verdict came out this way
+function whyLine(res, newOnly){
+  const n=res.newLines.length, k=res.knownLines.length;
+  if(!res.done) return `<div class="why">완료 마커가 없어서 FAIL 입니다 (에러 수와 상관없음). 로그가 끝까지 쓰였는지 확인하세요.</div>`;
+  if(res.verdict==="SUCCESS") return k ? `<div class="why ok">에러 ${res.errors}줄이 있지만 <b>모두 known</b>(사람이 승인한 무해 에러)이라 판정에서 빠졌습니다 → SUCCESS.</div>` : "";
+  if(newOnly) return `<div class="why"><b class="t-new">NEW ${n}줄</b> 때문에 FAIL 입니다.${k?` <b class="t-known">known ${k}줄</b>은 무해로 승인돼 판정에서 빠졌습니다.`:""} 첫 NEW 줄: <b>L${n?res.newLines[0].i:"-"}</b> <button class="quiet" id="showNew">NEW 줄만 보기</button></div>`;
+  return `<div class="why">에러 ${res.errors}줄 때문에 FAIL 입니다 (--new-only 를 껐으므로 known 도 FAIL 로 셉니다).</div>`;
+}
+// v3.2 F08: say which known list the verdict used (a list saved by an earlier user stays in this browser)
+function knownSource(){
+  const norm=t=>J.parseKnown(t).pats.map(p=>p.src).join("\n");
+  let saved=null; try{ saved=localStorage.getItem("known_errors"); }catch(e){}
+  const cur=norm(ka.value), n=J.parseKnown(ka.value).pats.length;
+  if(cur===norm(J.DEFAULT_KNOWN)) return `기본 목록 (${n}개 패턴)`;
+  if(saved!==null && cur===norm(saved)) return `이 브라우저에 저장된 목록 (${n}개 패턴) — 다른 사람이 쓰던 PC라면 [기본값으로]를 누르세요`;
+  return `바꾼 뒤 아직 저장 안 한 목록 (${n}개 패턴)`;
+}
+function renderKnownInfo(){
+  $("knownInfo").innerHTML = `판정에 쓴 known 목록: <b>${esc(knownSource())}</b> · <a href="#known">목록 보기·편집</a> · <button class="quiet" id="kiReset">기본값으로</button>${addedMsg?`<div class="note okbox" style="margin:6px 0 0">${addedMsg}</div>`:""}`;
+  $("kiReset").onclick=()=>{ addedMsg=""; $("resetKnown").click(); };
+}
+// v3.2 F07: "+ known" on a NEW code appends a message-level pattern built from its first NEW line
+let addedMsg="";
+function reEsc(t){ return t.replace(/[.*+?^${}()|[\]\\]/g,"\\$&"); }
+function patternFor(line){
+  let m=line.replace(/^\s*(Error|ERROR|Warning)\s*[:-]\s*/,"").replace(/^\s*Error-\[\w+\]\s*/,"").trim();
+  if(m.length>90) m=m.slice(0,90);
+  return reEsc(m).replace(/#/g,".");
+}
+function addKnownFromCode(code){
+  if(!lastRes) return;
+  const line=lastRes.newLines.find(x=>errCode(x.l)===code); if(!line) return;
+  const pat=patternFor(line.l);
+  ka.value=ka.value.replace(/\s*$/,"")+`\n${pat}   # web: approved ${code} from L${line.i} (${new Date().toISOString().slice(0,10)})\n`;
+  const before=lastRes.newLines.length;
+  judge();
+  addedMsg=`known 목록에 1줄 추가: <code>${esc(pat)}</code><br>NEW ${before} → ${lastRes.newLines.length}줄. 아직 저장 전입니다 — 계속 쓰려면 <a href="#known">known_errors 편집</a>에서 [이 브라우저에 저장] 또는 [내려받기].`;
+  knownStatus("(변경됨 — 저장 전) 판정 체험에서 1줄 추가했습니다."); renderKnownInfo();
 }
 // V05: NEW/KNOWN filter + per-code counts above the error lines (display only; judging is unchanged)
 const FILT={kind:"all", code:null};
@@ -526,7 +596,9 @@ function renderCodes(res){
   if(FILT.code&&!c.has(FILT.code)) FILT.code=null;
   const items=[...c.entries()].sort((a,b)=>b[1].n-a[1].n);
   $("codeSummary").innerHTML = items.length ? items.map(([k,o])=>`<button class="${o.newN?"n":"k"}" data-code="${esc(k)}" aria-pressed="${FILT.code===k}" title="NEW ${o.newN} / KNOWN ${o.n-o.newN}">${esc(k)} ×${o.n}${o.newN&&o.newN<o.n?` (NEW ${o.newN})`:""}${o.newN?"":" KNOWN"}</button>`).join("") : '<span class="muted">(없음)</span>';
-  $("codeSummary").querySelectorAll("button").forEach(b=>b.onclick=()=>{ FILT.code = FILT.code===b.dataset.code ? null : b.dataset.code; renderCodes(lastRes); renderMatched(); });
+  $("codeSummary").innerHTML += items.filter(([k,o])=>o.newN).map(([k])=>`<button class="add" data-add="${esc(k)}" title="${esc(k)} 의 첫 NEW 줄 메시지를 known 목록에 추가">+ known: ${esc(k)}</button>`).join("");
+  $("codeSummary").querySelectorAll("button[data-code]").forEach(b=>b.onclick=()=>{ FILT.code = FILT.code===b.dataset.code ? null : b.dataset.code; renderCodes(lastRes); renderMatched(); });
+  $("codeSummary").querySelectorAll("button[data-add]").forEach(b=>b.onclick=()=>addKnownFromCode(b.dataset.add));
 }
 function renderMatched(){
   if(!lastRes) return;
@@ -560,7 +632,7 @@ function renderTriage(){
 $("heroTry").onclick=()=>go("try/xcelium_fail");   // V07: same log as user-test task T2
 $("dlSample").onclick=()=>{ if(current){ const a=document.createElement("a"); a.href="samples/"+current.file; a.download=current.file; a.click(); } };
 function readFile(f,cb){ const r=new FileReader(); r.onload=e=>cb(e.target.result); r.readAsText(f); }
-$("logFile").onchange=e=>{ const f=e.target.files[0]; if(!f) return; logName=f.name; current=null;
+$("logFile").onchange=e=>{ const f=e.target.files[0]; if(!f) return; logName=f.name; current=null; addedMsg="";
   document.querySelectorAll(".sample").forEach(b=>b.setAttribute("aria-pressed","false"));
   readFile(f,t=>{ logText=t; judge(); }); };
 ["profile","newOnly"].forEach(id=>$(id).onchange=judge);
@@ -571,8 +643,8 @@ const ka=$("known");
 function knownStatus(msg){ const bad=J.parseKnown(ka.value).bad; $("knownWarn").textContent=(msg||"")+(bad.length?" 잘못된 정규식(무시됨): "+bad.join(" | "):""); }
 try{ ka.value=localStorage.getItem("known_errors")||J.DEFAULT_KNOWN; }catch(e){ ka.value=J.DEFAULT_KNOWN; }
 ka.oninput=()=>{ knownStatus("(변경됨 — 저장 전) 패턴을 바꿨으면 고정 로그 세트로 재검사하세요."); judge(); };
-$("saveKnown").onclick=()=>{ try{ localStorage.setItem("known_errors",ka.value); knownStatus("저장됨 (이 브라우저)."); }catch(e){ knownStatus("저장 실패: "+e.message); } };
-$("resetKnown").onclick=()=>{ ka.value=J.DEFAULT_KNOWN; knownStatus("기본값으로 되돌렸습니다 (저장하려면 [이 브라우저에 저장])."); judge(); };
+$("saveKnown").onclick=()=>{ try{ localStorage.setItem("known_errors",ka.value); knownStatus("저장됨 (이 브라우저)."); addedMsg=""; if(logText!==null) judge(); }catch(e){ knownStatus("저장 실패: "+e.message); } };
+$("resetKnown").onclick=()=>{ ka.value=J.DEFAULT_KNOWN; addedMsg=""; knownStatus("기본값으로 되돌렸습니다 (저장하려면 [이 브라우저에 저장])."); judge(); };
 $("dlKnown").onclick=()=>{ const a=document.createElement("a"); a.href=URL.createObjectURL(new Blob([ka.value],{type:"text/plain"})); a.download="known_errors.txt"; a.click(); };
 knownStatus("");
 $("knownFile").onchange=e=>{ const f=e.target.files[0]; if(!f) return;
@@ -628,12 +700,12 @@ $("copyTriage").onclick=e=>copyText($("triage").textContent,e.target);
 document.querySelectorAll("[data-copy]").forEach(b=>b.onclick=()=>copyText($(b.dataset.copy).textContent,b));
 
 // ---------- download / feedback links ----------
-if(RELEASE_ZIP_URL){ $("zipLink").href=RELEASE_ZIP_URL; $("zipLink").textContent="v3.1 ZIP 내려받기"; }
+if(RELEASE_ZIP_URL){ $("zipLink").href=RELEASE_ZIP_URL; $("zipLink").textContent="v3.2 ZIP 내려받기"; }
 if(FEEDBACK_FORM_URL){ $("formLink").href=FEEDBACK_FORM_URL; $("formLink").target="_blank"; $("formLink").rel="noopener"; $("formLink").removeAttribute("aria-disabled"); $("formLink").nextElementSibling.remove(); }
 else { $("formLink").classList.add("disabled"); $("formLink").onclick=e=>{ e.preventDefault(); $("fbMsg").textContent="설문 링크는 준비 중입니다. 아래 내용을 복사해 전달해 주세요."; }; }
 $("fbCopy").onclick=e=>{
   const ctx = current ? `마지막으로 본 예시: ${current.file} (판정 ${lastRes?lastRes.verdict:"-"})` : (logName ? "마지막으로 본 것: 내 파일 (이름 생략)" : "판정 기록 없음");
-  const t=["[sim_notify 웹 피드백]","- 해 본 작업: "+$("fbTask").value,"- 막힌 곳: "+$("fbStuck").value,"- 질문: "+$("fbQuestion").value,"- 예상과 다른 결과: "+$("fbDiff").value,"- 환경: "+$("fbEnv").value,"- "+ctx,"- 페이지: 웹 v3.1 / "+new Date().toISOString().slice(0,10)].join("\n");
+  const t=["[sim_notify 웹 피드백]","- 해 본 작업: "+$("fbTask").value,"- 막힌 곳: "+$("fbStuck").value,"- 질문: "+$("fbQuestion").value,"- 예상과 다른 결과: "+$("fbDiff").value,"- 환경: "+$("fbEnv").value,"- "+ctx,"- 페이지: 웹 v3.2 / "+new Date().toISOString().slice(0,10)].join("\n");
   copyText(t,e.target); $("fbMsg").textContent="복사했습니다. 설문이나 메신저에 붙여 넣어 주세요.";
 };
 $("clearLocal").onclick=()=>{ try{ ["known_errors","ntfy_server","ntfy_topic"].forEach(k=>localStorage.removeItem(k)); }catch(e){}
